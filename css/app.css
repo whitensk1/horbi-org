@@ -1960,10 +1960,11 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
 .about-facts strong {
   display: block;
   font-family: var(--serif);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: 500;
   color: var(--navy);
   letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 .about-facts span {
   display: block;

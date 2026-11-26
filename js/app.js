@@ -114,6 +114,7 @@
       "fact-mark-1": "fact_mark_1",
       "fact-cap-1": "fact_cap_1",
       "fact-cap-2": "fact_cap_2",
+      "fact-mark-2": "fact_mark_2",
       "fact-mark-3": "fact_mark_3",
       "fact-cap-3": "fact_cap_3",
       "journal-teaser-kicker": "journal_teaser_kicker",
