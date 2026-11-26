@@ -614,6 +614,7 @@ window.HORBI_PRODUCTS = [
     flavorKey: "forest-berries",
     sku: "CHL-BERRY-500",
     images: [
+      "media/web/soon-lesnye-yagody/16.jpg",
       "media/web/soon-lesnye-yagody/00.jpg",
       "media/web/soon-lesnye-yagody/01.jpg",
       "media/web/soon-lesnye-yagody/02.jpg",
@@ -629,8 +630,7 @@ window.HORBI_PRODUCTS = [
       "media/web/soon-lesnye-yagody/12.jpg",
       "media/web/soon-lesnye-yagody/13.jpg",
       "media/web/soon-lesnye-yagody/14.jpg",
-      "media/web/soon-lesnye-yagody/15.jpg",
-      "media/web/soon-lesnye-yagody/16.jpg"
+      "media/web/soon-lesnye-yagody/15.jpg"
     ],
     wb: "https://www.wildberries.ru/catalog/1798804395/detail.aspx",
     i18n: {
@@ -796,6 +796,7 @@ window.HORBI_PRODUCTS = [
     flavorKey: "raspberry",
     sku: "CHL-RASP-500",
     images: [
+      "media/web/soon-malina/14.jpg",
       "media/web/soon-malina/00.jpg",
       "media/web/soon-malina/01.jpg",
       "media/web/soon-malina/02.jpg",
@@ -810,7 +811,6 @@ window.HORBI_PRODUCTS = [
       "media/web/soon-malina/11.jpg",
       "media/web/soon-malina/12.jpg",
       "media/web/soon-malina/13.jpg",
-      "media/web/soon-malina/14.jpg",
       "media/web/soon-malina/15.jpg",
       "media/web/soon-malina/16.jpg"
     ],
