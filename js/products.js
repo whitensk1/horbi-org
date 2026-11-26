@@ -1928,4 +1928,566 @@ window.HORBI_PRODUCTS = [
       },
     },
   },
+  {
+    id: "soon-arginine",
+    status: "live",
+    sku: "ARG-1000",
+    images: [
+      "media/web/soon-arginine/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI L-аргинин 1000 мг",
+        short: "Аргинин 1000 мг в суточной дозе · капсулы",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «L-аргинин 1000 мг» — источник аргинина.</p>
+          <p class="note">Не является лекарственным средством. На банке написано 1000 мг: по этикетке это суточная доза из 3 капсул, не масса одной капсулы.</p>
+          <h4>Активные компоненты</h4>
+          <p>Суточная доза — 3 капсулы:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>% адекватного уровня</th></tr></thead><tbody>
+          <tr><td>Аргинин</td><td>1000 мг</td><td>16,5%</td></tr>
+          </tbody></table>
+          <p class="note">Форма — аргинина альфа-кетоглутарат. Капсула 695 мг. На банке указано 120 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 1 капсуле 3 раза в день во время еды</li><li>Курс — 1 месяц; при необходимости повторить через 1 месяц</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Аргинина альфа-кетоглутарат, желатин (оболочка), целлюлоза микрокристаллическая.</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 2 года</li><li>Хранить при +5…+25 °C, без прямого солнца, влажность не выше 75%, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью</li><li>СГР: AM.01.11.01.003.R.000137.02.24 от 29.02.2024 · ТУ 10.89.19-012-26264713-2023</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI L-arginine 1000 mg",
+        short: "Arginine 1000 mg daily · capsules",
+        descriptionHtml: `
+          <p class="lead">Food supplement “L-arginine 1000 mg” — a source of arginine.</p>
+          <p class="note">Not a medicinal product. The 1000 mg on the jar is the daily amount from 3 capsules, not the weight of one capsule.</p>
+          <h4>Actives (3 capsules / day)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>% adequate intake</th></tr></thead><tbody>
+          <tr><td>Arginine</td><td>1000 mg</td><td>16.5%</td></tr>
+          </tbody></table>
+          <p class="note">Form: arginine alpha-ketoglutarate. One capsule weighs 695 mg. The jar artwork says 120 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 1 capsule 3 times daily with meals</li><li>Course: 1 month; repeat after 1 month if needed</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Arginine alpha-ketoglutarate, gelatin (shell), microcrystalline cellulose.</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 2 years</li><li>Store at +5…+25 °C, out of direct sun, humidity up to 75%, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding</li><li>State registration: AM.01.11.01.003.R.000137.02.24 of 29.02.2024 · TU 10.89.19-012-26264713-2023</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI L-Arginin 1000 mg",
+        short: "Arginin 1000 mg täglich · Kapseln",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „L-Arginin 1000 mg“ — Quelle von Arginin.</p>
+          <p class="note">Kein Arzneimittel. 1000 mg auf der Dose ist die Tagesmenge aus 3 Kapseln, nicht das Gewicht einer Kapsel.</p>
+          <h4>Wirkstoffe (3 Kapseln / Tag)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>% angemessene Zufuhr</th></tr></thead><tbody>
+          <tr><td>Arginin</td><td>1000 mg</td><td>16,5%</td></tr>
+          </tbody></table>
+          <p class="note">Form: Arginin-Alpha-Ketoglutarat. Eine Kapsel wiegt 695 mg. Auf der Dose stehen 120 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 1 Kapsel 3× täglich zu den Mahlzeiten</li><li>Kur: 1 Monat; bei Bedarf nach 1 Monat wiederholen</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Arginin-Alpha-Ketoglutarat, Gelatine (Hülle), mikrokristalline Cellulose.</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 2 Jahre</li><li>Lagern bei +5…+25 °C, ohne direkte Sonne, Luftfeuchte bis 75%, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit</li><li>Registrierung: AM.01.11.01.003.R.000137.02.24 vom 29.02.2024 · TU 10.89.19-012-26264713-2023</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI L-arginina 1000 mg",
+        short: "Arginina 1000 mg al giorno · capsule",
+        descriptionHtml: `
+          <p class="lead">Integratore “L-arginina 1000 mg” — fonte di arginina.</p>
+          <p class="note">Non è un medicinale. I 1000 mg sul barattolo sono la dose giornaliera di 3 capsule, non il peso di una capsula.</p>
+          <h4>Componenti attivi (3 capsule / giorno)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>% assunzione adeguata</th></tr></thead><tbody>
+          <tr><td>Arginina</td><td>1000 mg</td><td>16,5%</td></tr>
+          </tbody></table>
+          <p class="note">Forma: arginina alfa-chetoglutarato. Una capsula pesa 695 mg. Sul barattolo sono indicate 120 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 1 capsula 3 volte al giorno con i pasti</li><li>Ciclo: 1 mese; se necessario, ripetere dopo 1 mese</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Arginina alfa-chetoglutarato, gelatina (involucro), cellulosa microcristallina.</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 2 anni</li><li>Conservare a +5…+25 °C, al riparo dal sole, umidità fino al 75%, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento</li><li>Registrazione: AM.01.11.01.003.R.000137.02.24 del 29.02.2024 · TU 10.89.19-012-26264713-2023</li></ul>
+        `,
+      },
+    },
+  },
+  {
+    id: "soon-taurine",
+    status: "live",
+    sku: "TAU-1000",
+    images: [
+      "media/web/soon-taurine/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI L-таурин 1000 мг",
+        short: "Таурин не менее 1005 мг в суточной дозе · капсулы",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «L-таурин 1000 мг» — источник таурина.</p>
+          <p class="note">Не является лекарственным средством. В таблице этикетки в 3 капсулах таурина не менее 1005 мг.</p>
+          <h4>Активные компоненты</h4>
+          <p>Суточная доза — 3 капсулы:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>% адекватного уровня</th></tr></thead><tbody>
+          <tr><td>Таурин</td><td>не менее 1005 мг</td><td>251%*</td></tr>
+          </tbody></table>
+          <p class="note">* не превышает верхний допустимый уровень. Капсула 500 мг. На банке указано 180 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 1 капсуле 3 раза в день во время еды</li><li>Курс — 1 месяц; при необходимости повторить через 1 месяц</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Таурин, желатин (оболочка), диоксид кремния, магния стеарат.</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 3 года</li><li>Хранить до +25 °C, без прямого солнца, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью</li><li>СГР: AM.01.11.01.003.R.000148.02.24 от 29.02.2024 · ТУ 10.89.19-014-26264713-2023</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI L-taurine 1000 mg",
+        short: "Taurine at least 1005 mg daily · capsules",
+        descriptionHtml: `
+          <p class="lead">Food supplement “L-taurine 1000 mg” — a source of taurine.</p>
+          <p class="note">Not a medicinal product. The label table lists at least 1005 mg of taurine in 3 capsules.</p>
+          <h4>Actives (3 capsules / day)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>% adequate intake</th></tr></thead><tbody>
+          <tr><td>Taurine</td><td>at least 1005 mg</td><td>251%*</td></tr>
+          </tbody></table>
+          <p class="note">* does not exceed the upper permitted level. One capsule weighs 500 mg. The jar artwork says 180 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 1 capsule 3 times daily with meals</li><li>Course: 1 month; repeat after 1 month if needed</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Taurine, gelatin (shell), silicon dioxide, magnesium stearate.</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 3 years</li><li>Store at up to +25 °C, out of direct sun, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding</li><li>State registration: AM.01.11.01.003.R.000148.02.24 of 29.02.2024 · TU 10.89.19-014-26264713-2023</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI L-Taurin 1000 mg",
+        short: "Taurin mindestens 1005 mg täglich · Kapseln",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „L-Taurin 1000 mg“ — Quelle von Taurin.</p>
+          <p class="note">Kein Arzneimittel. Die Tabelle nennt mindestens 1005 mg Taurin in 3 Kapseln.</p>
+          <h4>Wirkstoffe (3 Kapseln / Tag)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>% angemessene Zufuhr</th></tr></thead><tbody>
+          <tr><td>Taurin</td><td>mindestens 1005 mg</td><td>251%*</td></tr>
+          </tbody></table>
+          <p class="note">* überschreitet die zulässige Höchstmenge nicht. Eine Kapsel wiegt 500 mg. Auf der Dose stehen 180 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 1 Kapsel 3× täglich zu den Mahlzeiten</li><li>Kur: 1 Monat; bei Bedarf nach 1 Monat wiederholen</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Taurin, Gelatine (Hülle), Siliciumdioxid, Magnesiumstearat.</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 3 Jahre</li><li>Lagern bis +25 °C, ohne direkte Sonne, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit</li><li>Registrierung: AM.01.11.01.003.R.000148.02.24 vom 29.02.2024 · TU 10.89.19-014-26264713-2023</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI L-taurina 1000 mg",
+        short: "Taurina almeno 1005 mg al giorno · capsule",
+        descriptionHtml: `
+          <p class="lead">Integratore “L-taurina 1000 mg” — fonte di taurina.</p>
+          <p class="note">Non è un medicinale. La tabella indica almeno 1005 mg di taurina in 3 capsule.</p>
+          <h4>Componenti attivi (3 capsule / giorno)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>% assunzione adeguata</th></tr></thead><tbody>
+          <tr><td>Taurina</td><td>almeno 1005 mg</td><td>251%*</td></tr>
+          </tbody></table>
+          <p class="note">* non supera il livello massimo consentito. Una capsula pesa 500 mg. Sul barattolo sono indicate 180 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 1 capsula 3 volte al giorno con i pasti</li><li>Ciclo: 1 mese; se necessario, ripetere dopo 1 mese</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Taurina, gelatina (involucro), biossido di silicio, magnesio stearato.</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 3 anni</li><li>Conservare fino a +25 °C, al riparo dal sole, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento</li><li>Registrazione: AM.01.11.01.003.R.000148.02.24 del 29.02.2024 · TU 10.89.19-014-26264713-2023</li></ul>
+        `,
+      },
+    },
+  },
+  {
+    id: "soon-zinc",
+    status: "live",
+    sku: "ZN-PIC-25",
+    images: [
+      "media/web/soon-zinc/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI Цинка пиколинат 25 мг",
+        short: "Цинк 25 мг · 1 капсула в день",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «Цинка пиколинат 25 мг» — дополнительный источник цинка.</p>
+          <p class="note">Не является лекарственным средством.</p>
+          <h4>Активные компоненты</h4>
+          <p>1 капсула:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>%РСП</th></tr></thead><tbody>
+          <tr><td>Цинк</td><td>25 мг</td><td>167%*</td></tr>
+          </tbody></table>
+          <p class="note">* не превышает верхний допустимый уровень. Капсула 636 мг. На банке указано 120 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 1 капсуле в день во время еды</li><li>Курс — 1 месяц; при необходимости прием можно повторить</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Микрокристаллическая целлюлоза (Е460), пиколинат цинка, желатин (оболочка), мальтодекстрин.</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 2 года</li><li>Хранить до +25 °C, без прямого солнца, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью</li><li>СГР: AM.01.11.01.003.R.000157.03.24 от 04.03.2024 · ТУ 10.89.19-017-26264713-2023</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI Zinc picolinate 25 mg",
+        short: "Zinc 25 mg · 1 capsule a day",
+        descriptionHtml: `
+          <p class="lead">Food supplement “Zinc picolinate 25 mg” — an additional source of zinc.</p>
+          <p class="note">Not a medicinal product.</p>
+          <h4>Actives (1 capsule)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Zinc</td><td>25 mg</td><td>167%*</td></tr>
+          </tbody></table>
+          <p class="note">* does not exceed the upper permitted level. One capsule weighs 636 mg. The jar artwork says 120 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 1 capsule daily with a meal</li><li>Course: 1 month; repeat if needed</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Microcrystalline cellulose (E460), zinc picolinate, gelatin (shell), maltodextrin.</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 2 years</li><li>Store at up to +25 °C, out of direct sun, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding</li><li>State registration: AM.01.11.01.003.R.000157.03.24 of 04.03.2024 · TU 10.89.19-017-26264713-2023</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI Zinkpicolinat 25 mg",
+        short: "Zink 25 mg · 1 Kapsel täglich",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „Zinkpicolinat 25 mg“ — zusätzliche Zinkquelle.</p>
+          <p class="note">Kein Arzneimittel.</p>
+          <h4>Wirkstoffe (1 Kapsel)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Zink</td><td>25 mg</td><td>167%*</td></tr>
+          </tbody></table>
+          <p class="note">* überschreitet die zulässige Höchstmenge nicht. Eine Kapsel wiegt 636 mg. Auf der Dose stehen 120 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 1 Kapsel täglich zum Essen</li><li>Kur: 1 Monat; bei Bedarf wiederholen</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Mikrokristalline Cellulose (E460), Zinkpicolinat, Gelatine (Hülle), Maltodextrin.</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 2 Jahre</li><li>Lagern bis +25 °C, ohne direkte Sonne, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit</li><li>Registrierung: AM.01.11.01.003.R.000157.03.24 vom 04.03.2024 · TU 10.89.19-017-26264713-2023</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI Picolinato di zinco 25 mg",
+        short: "Zinco 25 mg · 1 capsula al giorno",
+        descriptionHtml: `
+          <p class="lead">Integratore “Picolinato di zinco 25 mg” — fonte aggiuntiva di zinco.</p>
+          <p class="note">Non è un medicinale.</p>
+          <h4>Componenti attivi (1 capsula)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Zinco</td><td>25 mg</td><td>167%*</td></tr>
+          </tbody></table>
+          <p class="note">* non supera il livello massimo consentito. Una capsula pesa 636 mg. Sul barattolo sono indicate 120 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 1 capsula al giorno con il pasto</li><li>Ciclo: 1 mese; se necessario, ripetere</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Cellulosa microcristallina (E460), picolinato di zinco, gelatina (involucro), maltodestrina.</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 2 anni</li><li>Conservare fino a +25 °C, al riparo dal sole, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento</li><li>Registrazione: AM.01.11.01.003.R.000157.03.24 del 04.03.2024 · TU 10.89.19-017-26264713-2023</li></ul>
+        `,
+      },
+    },
+  },
+  {
+    id: "soon-d3-k2",
+    status: "live",
+    sku: "D3K2-600",
+    images: [
+      "media/web/soon-d3-k2/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI Витамин D3 600 МЕ + K2",
+        short: "D3 15 мкг (600 МЕ) · K2 100 мкг · 1 капсула",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «Витамин D3 600 МЕ + К2» — дополнительный источник витаминов D3 и K2.</p>
+          <p class="note">Не является лекарственным средством.</p>
+          <h4>Активные компоненты</h4>
+          <p>1 капсула:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>%</th></tr></thead><tbody>
+          <tr><td>Витамин D3 (холекальциферол)</td><td>15 мкг (600 МЕ)</td><td>100% РСП*</td></tr>
+          <tr><td>Витамин K2 (менахинон-7)</td><td>100 мкг</td><td>83% адекватного уровня</td></tr>
+          </tbody></table>
+          <p class="note">* не превышает верхний допустимый уровень. Капсула 400 мг. На банке указано 120 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 1 капсуле 1 раз в день во время еды</li><li>Курс — 1 месяц; при необходимости прием можно повторить</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Микрокристаллическая целлюлоза (Е460), желатин (оболочка), витамин K2 (менахинон-7), витамин D3 (холекальциферол), кальциевая или магниевая соль стеариновой кислоты (Е470).</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 2 года</li><li>Хранить до +25 °C, без прямого солнца, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью</li><li>СГР: AM.01.11.01.003.R.000138.02.24 от 29.02.2024 · ТУ 10.89.19-021-26264713-2023</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI Vitamin D3 600 IU + K2",
+        short: "D3 15 µg (600 IU) · K2 100 µg · 1 capsule",
+        descriptionHtml: `
+          <p class="lead">Food supplement “Vitamin D3 600 IU + K2” — an additional source of vitamins D3 and K2.</p>
+          <p class="note">Not a medicinal product.</p>
+          <h4>Actives (1 capsule)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>%</th></tr></thead><tbody>
+          <tr><td>Vitamin D3 (cholecalciferol)</td><td>15 µg (600 IU)</td><td>100% RDI*</td></tr>
+          <tr><td>Vitamin K2 (menaquinone-7)</td><td>100 µg</td><td>83% adequate intake</td></tr>
+          </tbody></table>
+          <p class="note">* does not exceed the upper permitted level. One capsule weighs 400 mg. The jar artwork says 120 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 1 capsule once daily with a meal</li><li>Course: 1 month; repeat if needed</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Microcrystalline cellulose (E460), gelatin (shell), vitamin K2 (menaquinone-7), vitamin D3 (cholecalciferol), calcium or magnesium stearate (E470).</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 2 years</li><li>Store at up to +25 °C, out of direct sun, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding</li><li>State registration: AM.01.11.01.003.R.000138.02.24 of 29.02.2024 · TU 10.89.19-021-26264713-2023</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI Vitamin D3 600 IE + K2",
+        short: "D3 15 µg (600 IE) · K2 100 µg · 1 Kapsel",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „Vitamin D3 600 IE + K2“ — zusätzliche Quelle der Vitamine D3 und K2.</p>
+          <p class="note">Kein Arzneimittel.</p>
+          <h4>Wirkstoffe (1 Kapsel)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>%</th></tr></thead><tbody>
+          <tr><td>Vitamin D3 (Cholecalciferol)</td><td>15 µg (600 IE)</td><td>100% RDI*</td></tr>
+          <tr><td>Vitamin K2 (Menachinon-7)</td><td>100 µg</td><td>83% angemessene Zufuhr</td></tr>
+          </tbody></table>
+          <p class="note">* überschreitet die zulässige Höchstmenge nicht. Eine Kapsel wiegt 400 mg. Auf der Dose stehen 120 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 1 Kapsel 1× täglich zum Essen</li><li>Kur: 1 Monat; bei Bedarf wiederholen</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Mikrokristalline Cellulose (E460), Gelatine (Hülle), Vitamin K2 (Menachinon-7), Vitamin D3 (Cholecalciferol), Calcium- oder Magnesiumstearat (E470).</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 2 Jahre</li><li>Lagern bis +25 °C, ohne direkte Sonne, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit</li><li>Registrierung: AM.01.11.01.003.R.000138.02.24 vom 29.02.2024 · TU 10.89.19-021-26264713-2023</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI Vitamina D3 600 UI + K2",
+        short: "D3 15 µg (600 UI) · K2 100 µg · 1 capsula",
+        descriptionHtml: `
+          <p class="lead">Integratore “Vitamina D3 600 UI + K2” — fonte aggiuntiva di vitamine D3 e K2.</p>
+          <p class="note">Non è un medicinale.</p>
+          <h4>Componenti attivi (1 capsula)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>%</th></tr></thead><tbody>
+          <tr><td>Vitamina D3 (colecalciferolo)</td><td>15 µg (600 UI)</td><td>100% RDI*</td></tr>
+          <tr><td>Vitamina K2 (menachinone-7)</td><td>100 µg</td><td>83% assunzione adeguata</td></tr>
+          </tbody></table>
+          <p class="note">* non supera il livello massimo consentito. Una capsula pesa 400 mg. Sul barattolo sono indicate 120 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 1 capsula una volta al giorno con il pasto</li><li>Ciclo: 1 mese; se necessario, ripetere</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Cellulosa microcristallina (E460), gelatina (involucro), vitamina K2 (menachinone-7), vitamina D3 (colecalciferolo), sale di calcio o magnesio dell’acido stearico (E470).</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 2 anni</li><li>Conservare fino a +25 °C, al riparo dal sole, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento</li><li>Registrazione: AM.01.11.01.003.R.000138.02.24 del 29.02.2024 · TU 10.89.19-021-26264713-2023</li></ul>
+        `,
+      },
+    },
+  },
+  {
+    id: "soon-b-complex",
+    status: "live",
+    sku: "B-COMP",
+    images: [
+      "media/web/soon-b-complex/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI Комплекс витаминов группы B",
+        short: "B1–B12 · 1 капсула в день",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «Комплекс витаминов группы В от 1 до 12» — дополнительный источник витаминов B1, B2, B3, B5, B6, B7, B9 и B12.</p>
+          <p class="note">Не является лекарственным средством.</p>
+          <h4>Активные компоненты</h4>
+          <p>1 капсула:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>%РСП</th></tr></thead><tbody>
+          <tr><td>B1, тиамина гидрохлорид</td><td>1,4 мг</td><td>100%</td></tr>
+          <tr><td>B2, рибофлавин</td><td>1,6 мг</td><td>100%</td></tr>
+          <tr><td>B3, никотинамид</td><td>18 мг</td><td>100%</td></tr>
+          <tr><td>B5, пантотенат кальция</td><td>6 мг</td><td>100%</td></tr>
+          <tr><td>B6, пиридоксина гидрохлорид</td><td>2 мг</td><td>100%</td></tr>
+          <tr><td>B7, биотин</td><td>150 мкг</td><td>300%*</td></tr>
+          <tr><td>B9, фолиевая кислота</td><td>200 мкг</td><td>100%</td></tr>
+          <tr><td>B12, цианокобаламин</td><td>1 мкг</td><td>100%</td></tr>
+          </tbody></table>
+          <p class="note">* не превышает верхний допустимый уровень. Капсула 500 мг. На банке указано 120 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 1 капсуле 1 раз в день во время еды</li><li>Курс — 1 месяц; при необходимости прием можно повторить</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Целлюлоза микрокристаллическая, мальтодекстрин, желатин (оболочка), никотинамид, пантотенат кальция, кальциевая или магниевая соль стеариновой кислоты, пиридоксина гидрохлорид, рибофлавин, тиамина гидрохлорид, цианокобаламин, фолиевая кислота, биотин.</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 3 года</li><li>Хранить до +25 °C, без прямого солнца, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью</li><li>СГР: AM.01.11.01.003.R.000368.06.24 от 12.06.2024 · ТУ 10.89.19-020-26264713-2024</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI B-complex",
+        short: "B1–B12 · 1 capsule a day",
+        descriptionHtml: `
+          <p class="lead">Food supplement “B-vitamin complex from 1 to 12” — an additional source of vitamins B1, B2, B3, B5, B6, B7, B9 and B12.</p>
+          <p class="note">Not a medicinal product.</p>
+          <h4>Actives (1 capsule)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>B1, thiamine hydrochloride</td><td>1.4 mg</td><td>100%</td></tr>
+          <tr><td>B2, riboflavin</td><td>1.6 mg</td><td>100%</td></tr>
+          <tr><td>B3, nicotinamide</td><td>18 mg</td><td>100%</td></tr>
+          <tr><td>B5, calcium pantothenate</td><td>6 mg</td><td>100%</td></tr>
+          <tr><td>B6, pyridoxine hydrochloride</td><td>2 mg</td><td>100%</td></tr>
+          <tr><td>B7, biotin</td><td>150 µg</td><td>300%*</td></tr>
+          <tr><td>B9, folic acid</td><td>200 µg</td><td>100%</td></tr>
+          <tr><td>B12, cyanocobalamin</td><td>1 µg</td><td>100%</td></tr>
+          </tbody></table>
+          <p class="note">* does not exceed the upper permitted level. One capsule weighs 500 mg. The jar artwork says 120 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 1 capsule once daily with a meal</li><li>Course: 1 month; repeat if needed</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Microcrystalline cellulose, maltodextrin, gelatin (shell), nicotinamide, calcium pantothenate, calcium or magnesium stearate, pyridoxine hydrochloride, riboflavin, thiamine hydrochloride, cyanocobalamin, folic acid, biotin.</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 3 years</li><li>Store at up to +25 °C, out of direct sun, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding</li><li>State registration: AM.01.11.01.003.R.000368.06.24 of 12.06.2024 · TU 10.89.19-020-26264713-2024</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI B-Komplex",
+        short: "B1–B12 · 1 Kapsel täglich",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „B-Vitamin-Komplex von 1 bis 12“ — zusätzliche Quelle der Vitamine B1, B2, B3, B5, B6, B7, B9 und B12.</p>
+          <p class="note">Kein Arzneimittel.</p>
+          <h4>Wirkstoffe (1 Kapsel)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>B1, Thiaminhydrochlorid</td><td>1,4 mg</td><td>100%</td></tr>
+          <tr><td>B2, Riboflavin</td><td>1,6 mg</td><td>100%</td></tr>
+          <tr><td>B3, Nicotinamid</td><td>18 mg</td><td>100%</td></tr>
+          <tr><td>B5, Calciumpantothenat</td><td>6 mg</td><td>100%</td></tr>
+          <tr><td>B6, Pyridoxinhydrochlorid</td><td>2 mg</td><td>100%</td></tr>
+          <tr><td>B7, Biotin</td><td>150 µg</td><td>300%*</td></tr>
+          <tr><td>B9, Folsäure</td><td>200 µg</td><td>100%</td></tr>
+          <tr><td>B12, Cyanocobalamin</td><td>1 µg</td><td>100%</td></tr>
+          </tbody></table>
+          <p class="note">* überschreitet die zulässige Höchstmenge nicht. Eine Kapsel wiegt 500 mg. Auf der Dose stehen 120 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 1 Kapsel 1× täglich zum Essen</li><li>Kur: 1 Monat; bei Bedarf wiederholen</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Mikrokristalline Cellulose, Maltodextrin, Gelatine (Hülle), Nicotinamid, Calciumpantothenat, Calcium- oder Magnesiumstearat, Pyridoxinhydrochlorid, Riboflavin, Thiaminhydrochlorid, Cyanocobalamin, Folsäure, Biotin.</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 3 Jahre</li><li>Lagern bis +25 °C, ohne direkte Sonne, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit</li><li>Registrierung: AM.01.11.01.003.R.000368.06.24 vom 12.06.2024 · TU 10.89.19-020-26264713-2024</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI Complesso B",
+        short: "B1–B12 · 1 capsula al giorno",
+        descriptionHtml: `
+          <p class="lead">Integratore “Complesso di vitamine del gruppo B da 1 a 12” — fonte aggiuntiva di vitamine B1, B2, B3, B5, B6, B7, B9 e B12.</p>
+          <p class="note">Non è un medicinale.</p>
+          <h4>Componenti attivi (1 capsula)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>B1, tiamina cloridrato</td><td>1,4 mg</td><td>100%</td></tr>
+          <tr><td>B2, riboflavina</td><td>1,6 mg</td><td>100%</td></tr>
+          <tr><td>B3, nicotinamide</td><td>18 mg</td><td>100%</td></tr>
+          <tr><td>B5, pantotenato di calcio</td><td>6 mg</td><td>100%</td></tr>
+          <tr><td>B6, piridossina cloridrato</td><td>2 mg</td><td>100%</td></tr>
+          <tr><td>B7, biotina</td><td>150 µg</td><td>300%*</td></tr>
+          <tr><td>B9, acido folico</td><td>200 µg</td><td>100%</td></tr>
+          <tr><td>B12, cianocobalamina</td><td>1 µg</td><td>100%</td></tr>
+          </tbody></table>
+          <p class="note">* non supera il livello massimo consentito. Una capsula pesa 500 mg. Sul barattolo sono indicate 120 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 1 capsula una volta al giorno con il pasto</li><li>Ciclo: 1 mese; se necessario, ripetere</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Cellulosa microcristallina, maltodestrina, gelatina (involucro), nicotinamide, pantotenato di calcio, sale di calcio o magnesio dell’acido stearico, piridossina cloridrato, riboflavina, tiamina cloridrato, cianocobalamina, acido folico, biotina.</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 3 anni</li><li>Conservare fino a +25 °C, al riparo dal sole, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento</li><li>Registrazione: AM.01.11.01.003.R.000368.06.24 del 12.06.2024 · TU 10.89.19-020-26264713-2024</li></ul>
+        `,
+      },
+    },
+  },
+  {
+    id: "soon-glucosamine",
+    status: "live",
+    sku: "GCM",
+    images: [
+      "media/web/soon-glucosamine/00.jpg",
+    ],
+    i18n: {
+      ru: {
+        name: "HÖRBI Глюкозамин + хондроитин + MSM",
+        short: "Глюкозамин 1500 мг · хондроитин 1200 мг · MSM 1000 мг",
+        descriptionHtml: `
+          <p class="lead">Биологически активная добавка к пище «Комплекс: глюкозамин + хондроитин + MSM» — источник глюкозамина сульфата и хондроитина сульфата, содержит метилсульфонилметан.</p>
+          <p class="note">Не является лекарственным средством. Цифры ниже — суточная доза из 4 капсул.</p>
+          <h4>Активные компоненты</h4>
+          <p>Суточная доза — 4 капсулы:</p>
+          <table class="spec"><thead><tr><th>Компонент</th><th>Содержание</th><th>%РСП</th></tr></thead><tbody>
+          <tr><td>Глюкозамина сульфат</td><td>1500 мг</td><td>214%*</td></tr>
+          <tr><td>Хондроитин сульфат</td><td>1200 мг</td><td>200%*</td></tr>
+          <tr><td>Метилсульфонилметан (MSM)</td><td>1000 мг</td><td>—</td></tr>
+          </tbody></table>
+          <p class="note">* не превышает верхний допустимый уровень. Прочерк: на этикетке процента нет. Капсула 1070 мг. На банке указано 120 капсул.</p>
+          <h4>Как принимать</h4>
+          <ul><li>Взрослым по 2 капсулы 2 раза в день во время еды</li><li>Курс — 1 месяц</li><li>Перед применением рекомендуется консультация врача</li></ul>
+          <h4>Состав</h4>
+          <p>Глюкозамина сульфат, хондроитин сульфат, метилсульфонилметан, желатин (оболочка), целлюлоза микрокристаллическая, стеарат магния, диоксид кремния.</p>
+          <h4>Важно</h4>
+          <ul><li>Срок годности: 3 года</li><li>Хранить до +25 °C, без прямого солнца, в недоступном для детей месте</li><li>Противопоказания: индивидуальная непереносимость, беременность, кормление грудью, возраст до 18 лет</li><li>СГР: AM.01.11.01.003.R.000158.03.24 от 04.03.2024 · ТУ 10.89.19-019-26264713-2023</li></ul>
+        `,
+      },
+      en: {
+        name: "HÖRBI Glucosamine + chondroitin + MSM",
+        short: "Glucosamine 1500 mg · chondroitin 1200 mg · MSM 1000 mg",
+        descriptionHtml: `
+          <p class="lead">Food supplement “Glucosamine + chondroitin + MSM” — a source of glucosamine sulfate and chondroitin sulfate, with methylsulfonylmethane.</p>
+          <p class="note">Not a medicinal product. The figures below are the daily dose of 4 capsules.</p>
+          <h4>Actives (4 capsules / day)</h4>
+          <table class="spec"><thead><tr><th>Component</th><th>Amount</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Glucosamine sulfate</td><td>1500 mg</td><td>214%*</td></tr>
+          <tr><td>Chondroitin sulfate</td><td>1200 mg</td><td>200%*</td></tr>
+          <tr><td>Methylsulfonylmethane (MSM)</td><td>1000 mg</td><td>—</td></tr>
+          </tbody></table>
+          <p class="note">* does not exceed the upper permitted level. The dash means the label gives no percentage. One capsule weighs 1070 mg. The jar artwork says 120 capsules.</p>
+          <h4>How to use</h4>
+          <ul><li>Adults: 2 capsules twice daily with meals</li><li>Course: 1 month</li><li>A doctor’s advice is recommended before use</li></ul>
+          <h4>Composition</h4>
+          <p>Glucosamine sulfate, chondroitin sulfate, methylsulfonylmethane, gelatin (shell), microcrystalline cellulose, magnesium stearate, silicon dioxide.</p>
+          <h4>Important</h4>
+          <ul><li>Shelf life: 3 years</li><li>Store at up to +25 °C, out of direct sun, out of reach of children</li><li>Contraindications: individual intolerance, pregnancy, breastfeeding, under 18</li><li>State registration: AM.01.11.01.003.R.000158.03.24 of 04.03.2024 · TU 10.89.19-019-26264713-2023</li></ul>
+        `,
+      },
+      de: {
+        name: "HÖRBI Glucosamin + Chondroitin + MSM",
+        short: "Glucosamin 1500 mg · Chondroitin 1200 mg · MSM 1000 mg",
+        descriptionHtml: `
+          <p class="lead">Nahrungsergänzung „Glucosamin + Chondroitin + MSM“ — Quelle von Glucosaminsulfat und Chondroitinsulfat, mit Methylsulfonylmethan.</p>
+          <p class="note">Kein Arzneimittel. Die Zahlen sind die Tagesdosis aus 4 Kapseln.</p>
+          <h4>Wirkstoffe (4 Kapseln / Tag)</h4>
+          <table class="spec"><thead><tr><th>Komponente</th><th>Gehalt</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Glucosaminsulfat</td><td>1500 mg</td><td>214%*</td></tr>
+          <tr><td>Chondroitinsulfat</td><td>1200 mg</td><td>200%*</td></tr>
+          <tr><td>Methylsulfonylmethan (MSM)</td><td>1000 mg</td><td>—</td></tr>
+          </tbody></table>
+          <p class="note">* überschreitet die zulässige Höchstmenge nicht. Der Strich: auf dem Etikett steht kein Prozentwert. Eine Kapsel wiegt 1070 mg. Auf der Dose stehen 120 Kapseln.</p>
+          <h4>Anwendung</h4>
+          <ul><li>Erwachsene: 2 Kapseln 2× täglich zu den Mahlzeiten</li><li>Kur: 1 Monat</li><li>Vor der Anwendung wird eine ärztliche Beratung empfohlen</li></ul>
+          <h4>Zusammensetzung</h4>
+          <p>Glucosaminsulfat, Chondroitinsulfat, Methylsulfonylmethan, Gelatine (Hülle), mikrokristalline Cellulose, Magnesiumstearat, Siliciumdioxid.</p>
+          <h4>Wichtig</h4>
+          <ul><li>Haltbarkeit: 3 Jahre</li><li>Lagern bis +25 °C, ohne direkte Sonne, außerhalb der Reichweite von Kindern</li><li>Gegenanzeigen: individuelle Unverträglichkeit, Schwangerschaft, Stillzeit, unter 18 Jahren</li><li>Registrierung: AM.01.11.01.003.R.000158.03.24 vom 04.03.2024 · TU 10.89.19-019-26264713-2023</li></ul>
+        `,
+      },
+      it: {
+        name: "HÖRBI Glucosamina + condroitina + MSM",
+        short: "Glucosamina 1500 mg · condroitina 1200 mg · MSM 1000 mg",
+        descriptionHtml: `
+          <p class="lead">Integratore “Glucosamina + condroitina + MSM” — fonte di glucosamina solfato e condroitina solfato, con metilsulfonilmetano.</p>
+          <p class="note">Non è un medicinale. Le cifre sono la dose giornaliera di 4 capsule.</p>
+          <h4>Componenti attivi (4 capsule / giorno)</h4>
+          <table class="spec"><thead><tr><th>Componente</th><th>Quantità</th><th>% RDI</th></tr></thead><tbody>
+          <tr><td>Glucosamina solfato</td><td>1500 mg</td><td>214%*</td></tr>
+          <tr><td>Condroitina solfato</td><td>1200 mg</td><td>200%*</td></tr>
+          <tr><td>Metilsulfonilmetano (MSM)</td><td>1000 mg</td><td>—</td></tr>
+          </tbody></table>
+          <p class="note">* non supera il livello massimo consentito. Il trattino: in etichetta non c’è una percentuale. Una capsula pesa 1070 mg. Sul barattolo sono indicate 120 capsule.</p>
+          <h4>Modalità d’uso</h4>
+          <ul><li>Adulti: 2 capsule 2 volte al giorno con i pasti</li><li>Ciclo: 1 mese</li><li>Prima dell’uso si consiglia di consultare un medico</li></ul>
+          <h4>Composizione</h4>
+          <p>Glucosamina solfato, condroitina solfato, metilsulfonilmetano, gelatina (involucro), cellulosa microcristallina, magnesio stearato, biossido di silicio.</p>
+          <h4>Importante</h4>
+          <ul><li>Scadenza: 3 anni</li><li>Conservare fino a +25 °C, al riparo dal sole, fuori dalla portata dei bambini</li><li>Controindicazioni: intolleranza individuale, gravidanza, allattamento, età inferiore a 18 anni</li><li>Registrazione: AM.01.11.01.003.R.000158.03.24 del 04.03.2024 · TU 10.89.19-019-26264713-2023</li></ul>
+        `,
+      },
+    },
+  },
 ];

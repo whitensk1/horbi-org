@@ -257,6 +257,12 @@
     "soon-collagen": "hero_collagen",
     "soon-magnesium-citrate": "hero_citrate",
     "soon-testobooster": "hero_testo",
+    "soon-arginine": "hero_arg",
+    "soon-taurine": "hero_tau",
+    "soon-zinc": "hero_zinc",
+    "soon-d3-k2": "hero_d3k2",
+    "soon-b-complex": "hero_bcomp",
+    "soon-glucosamine": "hero_joint",
   };
   const HERO_DWELL = 4000;
   let heroIndex = 0;
