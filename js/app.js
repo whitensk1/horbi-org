@@ -504,19 +504,9 @@
 
   function shopLinksHTML(p) {
     if (p.status !== "live") return "";
-    const bits = [];
-    if (p.wb) {
-      bits.push(
-        `<a class="card-shop" href="${esc(p.wb)}" target="_blank" rel="noopener">${esc(t("nav_shop"))}</a>`
-      );
-    }
-    if (p.ozon) {
-      bits.push(
-        `<a class="card-shop" href="${esc(p.ozon)}" target="_blank" rel="noopener">${esc(t("nav_ozon"))}</a>`
-      );
-    }
-    if (!bits.length) return "";
-    return `<div class="card-shops">${bits.join("")}</div>`;
+    const wb = p.wb || WB_BRAND;
+    const ozon = p.ozon || OZON_BRAND;
+    return `<div class="card-shops"><a class="card-shop" href="${esc(wb)}" target="_blank" rel="noopener">${esc(t("nav_shop"))}</a><a class="card-shop" href="${esc(ozon)}" target="_blank" rel="noopener">${esc(t("nav_ozon"))}</a></div>`;
   }
 
   function cardHTML(p) {

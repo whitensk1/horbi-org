@@ -1,0 +1,827 @@
+/*
+ * HÖRBI — мягкие карточки и всплывающие ответы на вопросы (Claude, 2026-12-02).
+ * Подключать ПОСЛЕ css/app.css. Окно ответов работает вместе с js/faq-popup.js.
+ */
+
+/* ---------- мягкие карточки товаров: без рамки, скругления, лёгкая тень ---------- */
+.catalog-band .card {
+  border: 0;
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: 0 1px 2px rgba(26, 28, 51, .04), 0 8px 24px rgba(26, 28, 51, .06);
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .35s;
+}
+.catalog-band .card:hover {
+  border: 0;
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(26, 28, 51, .05), 0 18px 40px rgba(26, 28, 51, .10);
+}
+.catalog-band .card .card-media { border-radius: 16px 16px 0 0; overflow: hidden; }
+.catalog-band .card .card-shop { border-radius: 999px; }
+.catalog-band .card.soon { box-shadow: none; background: transparent; }
+
+/* ---------- вопросы: плашки стоят на месте ---------- */
+.faq-list.qa-on .faq-item summary {
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background .2s, color .2s;
+}
+.faq-list.qa-on .faq-item summary:hover,
+.faq-list.qa-on .faq-item.qa-cur summary { background: rgba(255, 255, 255, .7); }
+.faq-list.qa-on .faq-item summary::after,
+.faq-list.qa-on .faq-item[open] summary::after { content: "→"; }
+.faq-list.qa-on .faq-item .faq-a { display: none; }
+
+/* ---------- окно ответа ---------- */
+.qa-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.qa-pop[hidden] { display: none; }
+.qa-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 24, 44, .38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+.qa-card {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: min(84vh, 760px);
+  overflow: auto;
+  padding: 34px 34px 28px;
+  border-radius: 20px;
+  background: #fffdf9;
+  color: #1a1c33;
+  box-shadow: 0 30px 80px rgba(22, 24, 44, .25);
+  opacity: 0;
+  transform: translateY(18px) scale(.98);
+  transition: opacity .26s ease, transform .34s cubic-bezier(.16, 1, .3, 1);
+}
+.qa-pop.on .qa-back { opacity: 1; }
+.qa-pop.on .qa-card { opacity: 1; transform: none; }
+.qa-card h3 {
+  margin: 0 40px 16px 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--navy, #232552);
+}
+.qa-body p, .qa-body li { font-size: 1rem; line-height: 1.6; color: #34354a; }
+.qa-body p { margin: 0 0 12px; }
+.qa-body ul { margin: 0 0 12px; padding-left: 1.1em; }
+.qa-body a { color: var(--navy, #232552); text-decoration: underline; text-underline-offset: 3px; }
+/* шаги «Честного ЗНАКа» — крупные номера */
+.qa-steps ol { list-style: none; counter-reset: s; margin: 6px 0 14px; padding: 0; display: grid; gap: 10px; }
+.qa-steps ol li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4efe6;
+}
+.qa-steps ol li::before {
+  content: counter(s);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy, #232552);
+  color: #fff;
+  font-weight: 600;
+}
+.qa-x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1ece3;
+  cursor: pointer;
+}
+.qa-x::before, .qa-x::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 21px;
+  height: 2px;
+  background: #232552;
+  transform: rotate(45deg);
+}
+.qa-x::after { transform: rotate(-45deg); }
+.qa-x:hover { background: #e8e1d4; }
+.qa-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.qa-acts:empty { display: none; }
+.qa-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 28, 51, .2);
+  background: transparent;
+  color: var(--navy, #232552);
+  font: 600 13px/1 var(--font, Inter, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+.qa-btn:hover { border-color: var(--navy, #232552); }
+.qa-btn.qa-main { background: var(--navy, #232552); border-color: var(--navy, #232552); color: #fff; }
+.qa-x:focus-visible, .qa-btn:focus-visible, .qa-thumb:focus-visible { outline: 2px solid #8d7344; outline-offset: 2px; }
+/* мини-витрина в ответе «Какие продукты выпускает HÖRBI?» */
+.qa-cap { margin: 8px 0 10px; font-size: 13px; color: #6a675f; }
+.qa-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qa-grid:empty { display: none; }
+.qa-grid .qa-cap { grid-column: 1 / -1; }
+.qa-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #f4efe6;
+  cursor: pointer;
+  text-align: left;
+  font: 500 12px/1.3 var(--font, Inter, sans-serif);
+  color: #232552;
+  transition: transform .25s, background .25s;
+}
+.qa-thumb:hover { transform: translateY(-2px); background: #ede5d8; }
+.qa-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; background: #fff; }
+@media (max-width: 600px) {
+  .qa-pop { align-items: flex-end; padding: 0; }
+  .qa-card { width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; padding: 28px 20px 24px; }
+  .qa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa-back, .qa-card, .catalog-band .card { transition: none; }
+}
+
+/* ---------- «О бренде»: оглавление слева, выбранный блок справа (js/about-toc.js) ---------- */
+#about-copy.ab-on { max-width: none; }
+.ab-wrap {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  margin-top: 8px;
+}
+.ab-toc {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid rgba(26, 28, 51, .12);
+}
+.ab-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 14px 10px 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: 500 15px/1.35 var(--font, Inter, sans-serif);
+  color: #6a675f;
+  cursor: pointer;
+  transition: color .2s, background .2s;
+  border-radius: 0 10px 10px 0;
+}
+.ab-tab::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: transparent;
+  transition: background .25s;
+}
+.ab-tab:hover { color: var(--navy, #232552); background: rgba(255, 255, 255, .6); }
+.ab-tab.on { color: var(--navy, #232552); font-weight: 600; }
+.ab-tab.on::before { background: var(--gold, #8d7344); }
+.ab-tab:focus-visible { outline: 2px solid #8d7344; outline-offset: 2px; }
+.ab-panels { min-height: 320px; }
+.ab-panel { display: none; max-width: 62ch; }
+.ab-panel.on { display: block; animation: ab-in .5s cubic-bezier(.16, 1, .3, 1); }
+@keyframes ab-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.about .ab-panel h3 {
+  margin: 0 0 18px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--navy, #232552);
+}
+.about .ab-panel p { font-size: 1.08rem; line-height: 1.7; color: #34354a; margin: 0 0 16px; }
+.about .ab-panel p:first-of-type { font-size: 1.18rem; color: #232552; }
+#about-copy.ab-on .about-signoff { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(26, 28, 51, .1); }
+@media (max-width: 800px) {
+  .ab-wrap { grid-template-columns: 1fr; gap: 18px; }
+  .ab-toc {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    border-left: 0;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .ab-toc::-webkit-scrollbar { display: none; }
+  .ab-tab {
+    flex: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid rgba(26, 28, 51, .14);
+    white-space: nowrap;
+  }
+  .ab-tab::before { content: none; }
+  .ab-tab.on { background: var(--navy, #232552); color: #fff; border-color: var(--navy, #232552); }
+  .ab-panels { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-panel.on { animation: none; } }
+
+/* ---------- журнал: белый фон с тонким узором из формул, фото без коробки ---------- */
+.journal-stage::before {
+  background-color: #fbfbfd;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(214, 222, 255, .28) 50%, rgba(255, 255, 255, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%23232552' stroke-opacity='.07' stroke-width='1.1'%3E%3Cpath d='M50 40l22 13v26l-22 13-22-13V53z'/%3E%3Cpath d='M55 50.5l14 8.2M55 81.5l14-8.2M33.5 57v20'/%3E%3Cpath d='M72 53l22-13 22 13M116 53v26M94 92l22-13'/%3E%3Cpath d='M180 120l18 10.5v21l-18 10.5-18-10.5v-21z'/%3E%3Cpath d='M198 130.5l20-11.5M218 119v-22M162 151.5l-20 11.5M142 163v18'/%3E%3Cpath d='M30 170l14 22h-28z'/%3E%3Cpath d='M44 192l26-8M70 184l10 18'/%3E%3Cpath d='M210 30l12 7v14l-12 7-12-7V37z'/%3E%3C/g%3E%3Cg fill='%23232552' fill-opacity='.08'%3E%3Ccircle cx='50' cy='40' r='2.4'/%3E%3Ccircle cx='116' cy='53' r='2.4'/%3E%3Ccircle cx='94' cy='92' r='2.4'/%3E%3Ccircle cx='218' cy='97' r='2.4'/%3E%3Ccircle cx='142' cy='181' r='2.4'/%3E%3Ccircle cx='80' cy='202' r='2.4'/%3E%3Ccircle cx='222' cy='51' r='2'/%3E%3C/g%3E%3Cg fill='%23232552' fill-opacity='.06' font-family='Georgia,serif' font-size='11'%3E%3Ctext x='122' y='50'%3EOH%3C/text%3E%3Ctext x='224' y='94'%3EMg%3C/text%3E%3Ctext x='84' y='212'%3EC%E2%82%86H%E2%82%88O%E2%82%86%3C/text%3E%3Ctext x='150' y='196'%3ENH%E2%82%82%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 260px 220px;
+}
+.journal-slide { grid-template-columns: minmax(0, 1fr) 260px; }
+.journal-slide-photo {
+  width: 260px;
+  height: 300px;
+  background: radial-gradient(closest-side, #fff 62%, rgba(255, 255, 255, 0));
+  border-radius: 24px;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+}
+.journal-slide-photo:hover { transform: translateY(-3px); }
+.journal-slide-photo img {
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  filter: drop-shadow(0 18px 24px rgba(26, 28, 51, .12));
+}
+.journal-stage #journal-open { border-radius: 999px; background: var(--navy, #232552); color: #fff; }
+.journal-arrow { border-radius: 50%; }
+@media (max-width: 800px) {
+  .journal-slide { grid-template-columns: 1fr; }
+  .journal-slide-photo { width: 100%; height: 240px; }
+}
+
+/* ---------- мягкие кнопки по всему сайту: «таблетки» вместо прямоугольников ---------- */
+.btn,
+.hero .btn,
+.journal-stage .btn,
+.contact-form button,
+.card .more { border-radius: 999px; }
+.btn { letter-spacing: .04em; }
+
+/* ---------- верхняя полоса: парящая «стеклянная» капсула ---------- */
+.nav {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 10px 12px 0;
+  pointer-events: none;            /* кликаются только сама капсула и её содержимое */
+}
+.nav.is-scrolled { background: transparent; box-shadow: none; }
+.nav-inner {
+  pointer-events: auto;
+  min-height: 56px;
+  padding: 0 10px 0 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .66);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 1px 2px rgba(26, 28, 51, .04), 0 10px 30px rgba(26, 28, 51, .07);
+  transition: background .3s, box-shadow .3s;
+}
+.nav.is-scrolled .nav-inner { background: rgba(255, 255, 255, .86); box-shadow: 0 1px 2px rgba(26, 28, 51, .05), 0 14px 36px rgba(26, 28, 51, .10); }
+.nav.is-open .nav-inner { border-radius: 24px; background: rgba(255, 255, 255, .96); }
+.nav .logo {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1;
+}
+.nav .logo img { height: 22px; }
+/* подпись под логотипом в шапке — как на первом экране */
+.nav .logo::after {
+  content: "Health. Beauty. Results.";
+  font: 600 7.5px/1 var(--font, Inter, sans-serif);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #8d7344;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .nav-links { gap: 2px; }
+  .nav-links > a {
+    position: relative;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a4b5c;
+    transition: color .2s, background .2s;
+  }
+  .nav-links > a:hover { background: rgba(35, 37, 82, .06); color: var(--navy); }
+  /* Wildberries / Ozon / Telegram — лёгкие «таблетки» с фирменной точкой */
+  .nav-links > a.nav-shop,
+  .nav-links > a.nav-ozon,
+  .nav-links > a.nav-tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: 4px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid rgba(26, 28, 51, .1);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .nav-links > a.nav-shop::before,
+  .nav-links > a.nav-ozon::before,
+  .nav-links > a.nav-tg::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+  .nav-links > a.nav-shop::before { background: #cb11ab; }
+  .nav-links > a.nav-ozon::before { background: #005bff; }
+  .nav-links > a.nav-tg::before { background: #2aabee; }
+  .nav-links > a.nav-shop:hover,
+  .nav-links > a.nav-ozon:hover,
+  .nav-links > a.nav-tg:hover { background: #fff; color: var(--navy); border-color: rgba(26, 28, 51, .28); }
+  /* язык: видна только текущая кнопка, остальные выезжают при наведении */
+  .lang {
+    width: auto;
+    gap: 0;
+    padding: 3px;
+    margin-left: 6px;
+    border: 1px solid rgba(26, 28, 51, .1);
+    background: #fff;
+  }
+  .lang .flag { display: none; }
+  .lang button {
+    min-height: 32px;
+    min-width: 0;
+    flex: none;
+    padding: 0 10px;
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    color: #4a4b5c;
+    transition: max-width .3s, padding .3s, opacity .2s;
+    max-width: 60px;
+    overflow: hidden;
+  }
+  .lang button:not(.active) { max-width: 0; padding: 0; opacity: 0; }
+  .lang:hover button:not(.active),
+  .lang:focus-within button:not(.active) { max-width: 60px; padding: 0 10px; opacity: 1; }
+  .lang button.active { background: var(--navy); color: #fff; }
+}
+@media (max-width: 899px) {
+  .nav { padding: 8px 8px 0; }
+  .nav-inner { padding: 0 8px 0 16px; }
+  .nav-toggle { border-radius: 50%; }
+  .nav-links > a.nav-shop,
+  .nav-links > a.nav-ozon { border-radius: 999px; }
+  .lang .flag { display: none; }
+}
+
+/* ---------- журнал: фон справа в цвет фото (js/journal-tone.js) ---------- */
+.journal-stage.jt-on > *:not(.jt-glow) { position: relative; z-index: 1; }
+.jt-glow {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  right: calc(50% - 50vw);
+  width: min(58vw, 820px);
+  background-color: var(--jt, #fbfbfd);
+  -webkit-mask-image: linear-gradient(to left, #000 38%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 38%, transparent 100%);
+  transition: background-color .7s ease;
+  pointer-events: none;
+}
+.journal-stage.jt-on .journal-slide-photo { width: 300px; height: 340px; background: transparent; }
+.journal-stage.jt-on .journal-slide { grid-template-columns: minmax(0, 1fr) 300px; }
+.journal-stage.jt-on .journal-slide-photo img {
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  filter: none;
+}
+.journal-stage.jt-dark .journal-all { color: #fff; border-color: rgba(255, 255, 255, .6); }
+@media (max-width: 800px) {
+  .jt-glow { width: auto; left: calc(50% - 50vw); top: auto; height: 300px; -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); }
+  .journal-stage.jt-on .journal-slide { grid-template-columns: 1fr; }
+  .journal-stage.jt-on .journal-slide-photo { width: 100%; height: 260px; }
+  .journal-stage.jt-dark .journal-all { color: var(--navy, #232552); }
+}
+
+/* ---------- «О бренде» — отдельная тёмно-синяя карточка ---------- */
+#about {
+  margin: clamp(28px, 5vw, 64px) auto;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: 28px;
+  color: #e9e8f2;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.1'%3E%3Cpath d='M50 40l22 13v26l-22 13-22-13V53z'/%3E%3Cpath d='M72 53l22-13 22 13M116 53v26M94 92l22-13'/%3E%3Cpath d='M180 120l18 10.5v21l-18 10.5-18-10.5v-21z'/%3E%3Cpath d='M198 130.5l20-11.5M218 119v-22M162 151.5l-20 11.5'/%3E%3Cpath d='M210 30l12 7v14l-12 7-12-7V37z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 140% at 100% 0%, #30346e 0%, #1d1f47 55%, #16173a 100%);
+  box-shadow: 0 30px 80px rgba(22, 24, 44, .18);
+  position: relative;
+  overflow: visible;
+}
+#about h2 { color: #fff; }
+#about h2::after { background: linear-gradient(90deg, #c4ae86, rgba(196, 174, 134, 0)); }
+#about .ab-toc { border-left-color: rgba(255, 255, 255, .16); }
+#about .ab-tab { color: rgba(233, 232, 242, .62); }
+#about .ab-tab:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+#about .ab-tab.on { color: #fff; }
+#about .ab-tab.on::before { background: #c4ae86; }
+#about .ab-panel h3 { color: #fff; }
+#about .ab-panel p { color: rgba(233, 232, 242, .82); }
+#about .ab-panel p:first-of-type { color: #fff; }
+#about .about-signoff { color: #d9c59e; border-top-color: rgba(255, 255, 255, .12); }
+#about .about-note { color: rgba(233, 232, 242, .55); }
+#about a { color: #d9c59e; }
+@media (max-width: 800px) {
+  #about { width: calc(100% - 24px); border-radius: 22px; }
+  #about .ab-tab { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .85); }
+  #about .ab-tab.on { background: #fff; color: #1d1f47; border-color: #fff; }
+}
+
+/* ---------- «пружинная» прокрутка по блокам (компьютер) ----------
+   Браузер мягко доводит страницу до начала ближайшего блока, когда прокрутка остановилась рядом.
+   Внутри длинных блоков (капсулы, вопросы) можно свободно листать — тип proximity не держит силой. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; }
+  .hero,
+  #products,
+  .sec-head-caps,
+  #journal,
+  #about,
+  #faq,
+  #contact,
+  .foot { scroll-snap-align: start; scroll-margin-top: 84px; }
+  .hero { scroll-margin-top: 0; }
+}
+
+/* ---------- соцсети: Telegram — голубой значок, Max и VK — серые «скоро» ---------- */
+.nav-soon { color: #9a9aa6; cursor: default; }
+.foot-soon { display: block; color: rgba(255, 255, 255, .38); font-size: 14px; padding: 4px 0; cursor: default; }
+@media (min-width: 900px) {
+  .nav-links > a.nav-tg {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin-left: 8px;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+    color: transparent;
+    border: 0;
+    border-radius: 50%;
+    background: #2aabee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20.7 4.3 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.1-2.1 4.4 3.3c.8.4 1.4.2 1.6-.8l2.9-13.7c.3-1.2-.4-1.7-1.3-1.3zM8.6 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z'/%3E%3C/svg%3E") center / 17px no-repeat;
+  }
+  .nav-links > a.nav-tg::before { content: none; }
+  .nav-links > a.nav-tg:hover { background-color: #1e96d4; }
+  .nav-soon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: #ececf1;
+    font: 700 9px/1 var(--font, Inter, sans-serif);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+}
+@media (max-width: 899px) {
+  .nav-soon { display: block; padding: 12px 10px; font-size: 15px; font-weight: 600; }
+  .nav-soon::after { content: " · скоро"; font-weight: 400; }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .nav-inner { padding: 0 8px 0 16px; gap: 6px; }
+  .nav-links > a { padding: 7px 7px; font-size: 13px; }
+  .nav-links > a.nav-shop, .nav-links > a.nav-ozon { padding: 6px 10px; font-size: 12px; margin-left: 2px; }
+  .nav-links > a.nav-tg, .nav-soon { width: 28px; height: 28px; margin-left: 3px; }
+  .nav .logo::after { font-size: 6.5px; letter-spacing: .24em; }
+  .lang { margin-left: 2px; }
+}
+@media (min-width: 900px) and (max-width: 990px) {
+  .nav-links > a.nav-shop::before, .nav-links > a.nav-ozon::before { display: none; }
+  .nav-soon { display: none; }
+}
+
+/* ---------- «О бренде»: круглый немецкий флажок перед подписью «HÖRBI — немецкие формулы…» (текст не меняется) ---------- */
+#about .about-signoff { display: flex; align-items: flex-start; gap: 14px; }
+#about .about-signoff::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(#000 0 33.34%, #dd0000 33.34% 66.67%, #ffce00 66.67%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+/* ---------- «Контакты»: Telegram + серые Max и VK «скоро» — мягкие карточки-таблетки ---------- */
+.contact-msgs { display: grid; gap: 10px; max-width: 340px; margin-top: 24px; }
+.contact-msgs .contact-tg,
+.contact-soon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 22px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #fffcf8;
+  box-shadow: 0 6px 18px rgba(35, 37, 82, .07);
+  color: var(--navy, #232552);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.contact-msgs .contact-tg::before,
+.contact-soon::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.contact-msgs .contact-tg > span,
+.contact-soon > span { grid-column: 2; }
+.contact-msgs .contact-tg > span:first-child,
+.contact-soon > span:first-child { font-weight: 600; font-size: 15px; }
+.contact-msgs .contact-tg > span:last-child,
+.contact-soon > span:last-child { font-size: 13px; color: #7a776f; }
+.contact-msgs .contact-tg::before {
+  background: #2aabee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20.7 4.3 3.4 11c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.1-2.1 4.4 3.3c.8.4 1.4.2 1.6-.8l2.9-13.7c.3-1.2-.4-1.7-1.3-1.3zM8.6 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.contact-msgs .contact-tg { transition: transform .25s ease, box-shadow .25s ease; }
+.contact-msgs .contact-tg:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(35, 37, 82, .12); }
+.contact-soon { cursor: default; background: rgba(255, 252, 248, .55); box-shadow: none; color: #8d8b93; }
+.contact-soon::before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6e5ea;
+  color: #9a9aa6;
+  font: 700 11px/1 var(--font, Inter, sans-serif);
+  letter-spacing: .03em;
+}
+.contact-max::before { content: "MAX"; }
+.contact-vk::before { content: "VK"; }
+@media (max-width: 800px) { .contact-msgs { max-width: none; } }
+
+/* слово «скоро» на языке страницы (Max и VK в контактах, в подвале и в меню телефона) */
+.soon-t::after { content: "скоро"; }
+html:lang(en) .soon-t::after { content: "coming soon"; }
+html:lang(de) .soon-t::after { content: "bald"; }
+html:lang(it) .soon-t::after { content: "presto"; }
+@media (max-width: 899px) {
+  html:lang(en) .nav-soon::after { content: " · coming soon"; }
+  html:lang(de) .nav-soon::after { content: " · bald"; }
+  html:lang(it) .nav-soon::after { content: " · presto"; }
+}
+.intl-only { display: none; }
+html:not(:lang(ru)) .ru-only { display: none; }
+html:not(:lang(ru)) .intl-only { display: inline; }
+
+/* форма «Контакты» — помягче, как остальной сайт */
+.contact-reason { border-radius: 16px; border-color: rgba(141, 115, 68, .18); }
+.contact-field input, .contact-field textarea { border-radius: 14px; }
+.contact-field textarea { border-radius: 18px; }
+.contact-form .btn-fill { border-radius: 999px; padding: 0 28px; }
+
+/* ---------- карточки каталога = карточки товара: кнопки «купить» на маркетплейсе ----------
+   Кнопки строит app.js (shopLinksHTML): есть ссылка на WB — кнопка Wildberries, есть на Ozon — кнопка Ozon, есть обе — обе.
+   Нажатие открывает страницу товара на маркетплейсе в новой вкладке (в корзину на сайте ничего не кладём). */
+.catalog-band .card .card-body { display: flex; flex-direction: column; }
+.catalog-band .card .card-shops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.catalog-band .card .card-shops::before {
+  content: "Купить на маркетплейсе";
+  flex: 0 0 100%;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold, #8d7344);
+}
+html:lang(en) .catalog-band .card .card-shops::before { content: "Buy on a marketplace"; }
+html:lang(de) .catalog-band .card .card-shops::before { content: "Auf dem Marktplatz kaufen"; }
+html:lang(it) .catalog-band .card .card-shops::before { content: "Acquista sul marketplace"; }
+.catalog-band .card .card-shop,
+#sheet-wb,
+#sheet-ozon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(26, 28, 51, .14);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.catalog-band .card .card-shop { flex: 1 1 auto; padding: 0 10px; gap: 5px; font-size: 12.5px; }
+.catalog-band .card .card-shop[href*="wildberries"], #sheet-wb { background: linear-gradient(135deg, #cb11ab, #7d1fc4); }
+.catalog-band .card .card-shop[href*="ozon"], #sheet-ozon { background: #005bff; }
+.catalog-band .card .card-shop::after,
+#sheet-wb::after,
+#sheet-ozon::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 1h6v6M9 1 1 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.catalog-band .card .card-shop:hover,
+#sheet-wb:hover,
+#sheet-ozon:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.07); box-shadow: 0 10px 22px rgba(26, 28, 51, .2); }
+.catalog-band .card .card-body .more { margin-top: 12px; font-size: 11px; color: #6d6a63; }
+.catalog-band .card .card-body .more:only-of-type { margin-top: auto; }
+
+/* ---------- «О бренде»: логотип-медальон чуть выступает над синей карточкой и поблёскивает ---------- */
+#about { margin-top: clamp(56px, 7vw, 96px); }
+.ab-badge {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: clamp(28px, 5vw, 64px);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #ffffff 0%, #f6f2ea 100%);
+  box-shadow:
+    0 0 0 1px rgba(196, 174, 134, .55),
+    0 0 0 6px rgba(255, 255, 255, .08),
+    0 18px 40px rgba(14, 15, 40, .35),
+    0 2px 6px rgba(14, 15, 40, .2);
+  overflow: hidden;
+  animation: ab-float 6s ease-in-out infinite;
+}
+.ab-badge img { display: block; width: 132px; height: auto; position: relative; z-index: 1; }
+.ab-badge::after {                      /* блик пробегает раз в несколько секунд */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .95) 45%, rgba(255, 236, 196, .7) 55%, transparent);
+  transform: skewX(-18deg) translateX(-120%);
+  animation: ab-shine 5.5s ease-in-out infinite 1.5s;
+}
+@keyframes ab-shine { 0%, 62% { transform: skewX(-18deg) translateX(-120%); } 100% { transform: skewX(-18deg) translateX(520%); } }
+@keyframes ab-float { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 3px)); } }
+@media (max-width: 800px) {
+  .ab-badge { height: 58px; padding: 0 24px; right: 20px; }
+  .ab-badge img { width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-badge, .ab-badge::after { animation: none; } }
+
+/* ---------- подвал: «Подписаться на HÖRBI» на Wildberries и Ozon ---------- */
+.foot-sub {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 7px 14px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff !important;
+  font-size: 13px;
+  width: fit-content;
+  transition: background .2s, border-color .2s;
+}
+.foot-sub::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #cb11ab; flex: none; }
+.foot-sub.foot-sub-ozon::before { background: #3d84ff; }
+.foot-sub:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .35); }
+.l-en, .l-de, .l-it { display: none; }
+html:lang(en) .l-ru, html:lang(de) .l-ru, html:lang(it) .l-ru { display: none; }
+html:lang(en) .l-en, html:lang(de) .l-de, html:lang(it) .l-it { display: inline; }
+
+/* ---------- закон: баннер cookie, согласие в форме, владелец сайта, пометка «не лекарство» ---------- */
+.ck-bar {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 16px;
+  width: min(760px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px 14px 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 48px rgba(26, 28, 51, .18);
+  color: #2f3040;
+  font-size: 13px;
+  line-height: 1.45;
+  transform: translate(-50%, 140%);
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.ck-bar.on { transform: translate(-50%, 0); }
+.ck-bar p { margin: 0; flex: 1; }
+.ck-bar a { color: var(--navy, #232552); text-decoration: underline; }
+.ck-btns { display: flex; gap: 8px; flex: none; }
+.ck-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(26, 28, 51, .2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy, #232552);
+  font: 600 12.5px/1 var(--font, Inter, system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ck-btn.ck-main { background: var(--navy, #232552); border-color: var(--navy, #232552); color: #fff; }
+@media (max-width: 640px) {
+  .ck-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; }
+  .ck-btns .ck-btn { flex: 1; }
+}
+.pd-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #3d3b36;
+  cursor: pointer;
+}
+.pd-consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--navy, #232552); }
+.pd-consent a { color: var(--navy, #232552); text-decoration: underline; }
+.pd-need { margin: -4px 0 0; color: #b3261e; font-size: 13px; }
+.foot-owner { margin: 18px 0 0; font-size: 12px; line-height: 1.55; color: rgba(255, 255, 255, .55); }
+.foot-owner a { color: rgba(255, 255, 255, .8); }
+.hero .hero-bad-note {
+  order: 9;
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  color: #6d6a63;
+}
+.hero.hs.hs-stack .hero-bad-note { margin-top: 10px; font-size: 10.5px; }
+.hero.hs.hs-tiny .hero-bad-note { display: none; }
+/* закон о русском языке (с 01.03.2026): у английского слогана — русский равнозначный вариант тем же шрифтом и размером */
+html:lang(ru) .hero.hs .hero-kicker::after { content: "Здоровье. Красота. Результат."; display: block; margin-top: 6px; }

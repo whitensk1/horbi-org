@@ -67,9 +67,11 @@
   <link rel="dns-prefetch" href="https://www.wildberries.ru" />
   <link rel="dns-prefetch" href="https://www.ozon.ru" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="media/hero-steps/d/f001.webp?v=20261202p" media="(min-width: 801px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="media/hero-steps/m/f001.webp?v=20261202p" media="(max-width: 800px)" fetchpriority="high" />
   <link rel="stylesheet" href="css/app.css?v=20261127heroflat" />
-  <link rel="stylesheet" href="css/hero-steps.css?v=20261202" />
-  <link rel="preload" as="image" href="media/brand/logo-white.svg" />
+  <link rel="stylesheet" href="css/hero-steps.css?v=20261202p" />
+  <link rel="stylesheet" href="css/claude-polish.css?v=20261202q" />
 
   <!-- Structured data: Organization + WebSite + Brand + Products -->
   <script type="application/ld+json" id="ld-json">
@@ -345,6 +347,8 @@
           <a class="nav-shop" href="https://www.wildberries.ru/brands/312311510-horbi" target="_blank" rel="noopener" id="nav-shop">Wildberries</a>
           <a class="nav-ozon" href="https://www.ozon.ru/category/bad-dlya-korrektsii-vesa-35174/horbi-102087142/" target="_blank" rel="noopener" id="nav-ozon">Ozon</a>
           <a class="nav-tg" href="https://t.me/horbiorg" target="_blank" rel="noopener" id="nav-telegram">Telegram</a>
+          <span class="nav-soon nav-max" title="HÖRBI в Max — скоро" aria-label="HÖRBI в Max — скоро">Max</span>
+          <span class="nav-soon nav-vk" title="HÖRBI ВКонтакте — скоро" aria-label="HÖRBI ВКонтакте — скоро">VK</span>
         </div>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="de" title="Deutsch" hreflang="de"><span class="flag" aria-hidden="true">🇩🇪</span><span class="lang-code">DE</span></button>
@@ -358,17 +362,13 @@
 
   <main id="main">
     <header class="hero" role="banner">
-      <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" id="hero-video" src="media/brand/hero.mp4" muted loop playsinline autoplay preload="metadata"></video>
-        <div class="hero-blur"></div>
-        <div class="hero-veil"></div>
-      </div>
       <div class="hero-fade" aria-hidden="true"></div>
       <div class="hero-rings" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="hero-brand">
           <img src="media/brand/logo.svg" alt="HÖRBI" class="hero-logo" width="220" height="70" />
         </div>
+        <p class="hero-kicker" id="hero-kicker">Health. Beauty. Results.</p>
         <h1 class="visually-hidden" id="hero-title">HÖRBI</h1>
         <div class="hero-lead" id="hero-lead"></div>
         <a class="btn hero-more" id="hero-more" href="#about">Читать подробнее</a>
@@ -385,7 +385,7 @@
 
     <div class="catalog-band" id="catalog-band">
       <div class="catalog-media" aria-hidden="true">
-        <video class="catalog-video" id="catalog-video" src="media/brand/cards-bg.mp4" muted loop playsinline autoplay preload="metadata"></video>
+        <video class="catalog-video" id="catalog-video" data-src="media/brand/cards-bg.mp4" muted loop playsinline preload="none"></video>
         <div class="catalog-veil"></div>
       </div>
       <section class="section" id="products" aria-labelledby="sec-live">
@@ -397,7 +397,7 @@
           <!-- Crawlable product teaser (replaced by app.js when JS runs) -->
           <article class="card seo-card" itemscope itemtype="https://schema.org/Product">
             <div class="card-media">
-              <img class="card-img" src="media/web/myata/00.jpg" alt="HÖRBI liquid chlorophyll Wild Mint 500 ml" width="600" height="750" itemprop="image" loading="eager" />
+              <img class="card-img" src="media/web/myata/00.jpg?v=20261006jar" alt="HÖRBI liquid chlorophyll Wild Mint 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
             </div>
             <div class="card-body">
               <h3 itemprop="name">HÖRBI Chlorophyll “Wild Mint” 500 ml</h3>
@@ -408,7 +408,7 @@
           </article>
           <article class="card seo-card" itemscope itemtype="https://schema.org/Product">
             <div class="card-media">
-              <img class="card-img" src="media/web/smorodina/00.jpg" alt="HÖRBI liquid chlorophyll Juicy Blackcurrant 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
+              <img class="card-img" src="media/web/smorodina/00.jpg?v=20261006jar" alt="HÖRBI liquid chlorophyll Juicy Blackcurrant 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
             </div>
             <div class="card-body">
               <h3 itemprop="name">HÖRBI Chlorophyll “Juicy Blackcurrant” 500 ml</h3>
@@ -418,7 +418,7 @@
           </article>
           <article class="card seo-card" itemscope itemtype="https://schema.org/Product">
             <div class="card-media">
-              <img class="card-img" src="media/web/marakuya/00.jpg" alt="HÖRBI liquid chlorophyll Tropical Passion Fruit 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
+              <img class="card-img" src="media/web/marakuya/00.jpg?v=20261006jar" alt="HÖRBI liquid chlorophyll Tropical Passion Fruit 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
             </div>
             <div class="card-body">
               <h3 itemprop="name">HÖRBI Chlorophyll “Tropical Passion Fruit” 500 ml</h3>
@@ -428,7 +428,7 @@
           </article>
           <article class="card seo-card" itemscope itemtype="https://schema.org/Product">
             <div class="card-media">
-              <img class="card-img" src="media/web/soon-lesnye-yagody/16.jpg" alt="HÖRBI liquid chlorophyll Forest Berries 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
+              <img class="card-img" src="media/web/soon-lesnye-yagody/16.jpg?v=20261006jar" alt="HÖRBI liquid chlorophyll Forest Berries 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
             </div>
             <div class="card-body">
               <h3 itemprop="name">HÖRBI Chlorophyll “Forest Berries” 500 ml</h3>
@@ -438,7 +438,7 @@
           </article>
           <article class="card seo-card" itemscope itemtype="https://schema.org/Product">
             <div class="card-media">
-              <img class="card-img" src="media/web/soon-malina/14.jpg" alt="HÖRBI liquid chlorophyll Select Raspberry 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
+              <img class="card-img" src="media/web/soon-malina/14.jpg?v=20261006jar" alt="HÖRBI liquid chlorophyll Select Raspberry 500 ml" width="600" height="750" itemprop="image" loading="lazy" />
             </div>
             <div class="card-body">
               <h3 itemprop="name">HÖRBI Chlorophyll “Select Raspberry” 500 ml</h3>
@@ -512,10 +512,20 @@
       <div class="contact-panel-copy">
         <h2 id="contact-title">Контакты</h2>
         <p id="contact-body">По вопросам сотрудничества: если вы производитель или дистрибьютор и хотите работать с нами.</p>
-        <a class="contact-tg" id="tg-channel-link" href="https://t.me/horbiorg" target="_blank" rel="noopener">
-          <span id="tg-channel-title">HÖRBI в Telegram</span>
-          <span>@horbiorg</span>
-        </a>
+        <div class="contact-msgs">
+          <a class="contact-tg" id="tg-channel-link" href="https://t.me/horbiorg" target="_blank" rel="noopener">
+            <span id="tg-channel-title">HÖRBI в Telegram</span>
+            <span>@horbiorg</span>
+          </a>
+          <span class="contact-soon contact-max" title="HÖRBI в Max — скоро">
+            <span><span class="ru-only">HÖRBI в Max</span><span class="intl-only">HÖRBI · Max</span></span>
+            <span class="soon-t"></span>
+          </span>
+          <span class="contact-soon contact-vk" title="HÖRBI ВКонтакте — скоро">
+            <span><span class="ru-only">HÖRBI ВКонтакте</span><span class="intl-only">HÖRBI · VK</span></span>
+            <span class="soon-t"></span>
+          </span>
+        </div>
       </div>
       <form class="contact-form" id="contact-form" novalidate>
         <fieldset class="contact-reasons">
@@ -601,14 +611,18 @@
         <p class="foot-label">Связь</p>
         <a href="https://dluck.ru/#kontact" target="_blank" rel="noopener">Сотрудничество</a>
         <a href="https://t.me/horbiorg" target="_blank" rel="noopener" id="footer-telegram">Telegram</a>
+        <span class="foot-soon">Max · <span class="soon-t"></span></span>
+        <span class="foot-soon"><span class="ru-only">ВКонтакте</span><span class="intl-only">VK</span> · <span class="soon-t"></span></span>
         <a href="https://www.wildberries.ru/brands/312311510-horbi" target="_blank" rel="noopener">Wildberries</a>
         <a href="https://www.ozon.ru/category/bad-dlya-korrektsii-vesa-35174/horbi-102087142/" target="_blank" rel="noopener">Ozon</a>
+        <a class="foot-sub" href="https://www.wildberries.ru/brands/312311510-horbi" target="_blank" rel="noopener" title="Откроется страница бренда HÖRBI — нажмите «Подписаться»"><span class="l-ru">Подписаться на HÖRBI в Wildberries</span><span class="l-en">Follow HÖRBI on Wildberries</span><span class="l-de">HÖRBI auf Wildberries folgen</span><span class="l-it">Segui HÖRBI su Wildberries</span></a>
+        <a class="foot-sub foot-sub-ozon" href="https://www.ozon.ru/category/bad-dlya-korrektsii-vesa-35174/horbi-102087142/" target="_blank" rel="noopener" title="Откроется страница бренда HÖRBI — нажмите «Подписаться»"><span class="l-ru">Подписаться на HÖRBI в Ozon</span><span class="l-en">Follow HÖRBI on Ozon</span><span class="l-de">HÖRBI auf Ozon folgen</span><span class="l-it">Segui HÖRBI su Ozon</span></a>
       </nav>
     </div>
     <div class="foot-bottom">
       <a href="privacy.html" id="footer-privacy">Privacy</a>
       <a href="cookies.html" id="footer-cookies">Cookies</a>
-      <a href="sitemap.xml">Sitemap</a>
+      <a href="sitemap.xml"><span class="l-ru">Карта сайта</span><span class="l-en">Sitemap</span><span class="l-de">Sitemap</span><span class="l-it">Mappa del sito</span></a>
     </div>
     <p class="foot-disclaimer" id="footer-disclaimer">
       Сведения о продуктах на этом сайте носят ознакомительный характер. Они не являются медицинской рекомендацией, назначением или утверждением, что биологически активная добавка — лекарственное средство. Состав, доза, способ применения, противопоказания, срок годности и условия хранения указаны на упаковке конкретного товара и могут отличаться от текста на сайте, карточки на маркетплейсе, маркировки или фактически поставленной партии. Перед применением ориентируйтесь на этикетку и инструкцию к приобретённому продукту. Биологически активные добавки к пище не являются лекарственными средствами.
@@ -637,9 +651,23 @@
   <script src="js/products.js?v=20261127covers"></script>
   <script src="js/articles-data.js?v=20261127journal"></script>
   <script src="js/articles-capsules.js?v=20261127journal"></script>
+  <script src="js/articles-capsules-2.js?v=20261202"></script>
   <script src="js/articles-health.js?v=20261127journal"></script>
-  <script src="js/app.js?v=20261127jfix"></script>
-  <script src="js/hero-steps.js?v=20261202"></script>
+  <script src="js/app.js?v=20261202m"></script>
+  <script>
+    (function () {
+      var v = document.getElementById("catalog-video");
+      if (!v || !v.getAttribute("data-src")) return;
+      function go() { if (v.src) return; v.src = v.getAttribute("data-src"); v.play && v.play().catch(function () {}); }
+      if (!("IntersectionObserver" in window)) { window.addEventListener("load", go); return; }
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: "600px 0px" }).observe(v);
+    })();
+  </script>
+  <script src="js/hero-steps.js?v=20261202p"></script>
+  <script src="js/faq-popup.js?v=20261202"></script>
+  <script src="js/about-toc.js?v=20261202p"></script>
+  <script src="js/journal-tone.js?v=20261202"></script>
+  <script src="js/compliance.js?v=20261202p"></script>
   <script src="js/track.js?v=1" defer></script>
 </body>
 </html>

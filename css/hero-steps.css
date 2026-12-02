@@ -1,10 +1,10 @@
 /*
  * HÖRBI — первый экран «шагами» (сделал Claude, 2026-12-02).
- * Инструкция: 02-horbi/ГРОКУ-первый-экран-шагами.md
+ * Инструкция: 02-horbi/_claude-hero-steps/ГРОКУ-полная-инструкция.md (версия 3)
  * Образец, как должно выглядеть: 02-horbi/_claude-hero-steps/demo.html
  *
  * Всё ниже работает только когда js/hero-steps.js повесил на .hero класс .hs
- * и атрибут data-hs="0..3" (номер шага). Без скрипта первый экран остаётся прежним.
+ * и атрибут data-hs="0..2" (номер шага). Без скрипта первый экран остаётся прежним.
  * Подключать ПОСЛЕ css/app.css.
  */
 
@@ -44,8 +44,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
-  mask-image: linear-gradient(to right, transparent 0, #000 22%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16%);
 }
 .hero.hs .hero-stage { min-height: 0; }
 
@@ -58,8 +58,9 @@
   gap: 0;
 }
 .hero.hs .hero-brand { margin-bottom: 22px; }
-.hero.hs .hero-logo { width: min(230px, 55vw); transition: width .9s var(--hs-ease); }
-.hero.hs:not([data-hs="0"]) .hero-logo { width: min(170px, 45vw); }
+.hero.hs .hero-logo { width: min(230px, 55vw); }
+/* подпись под логотипом (вернуть в index.html: <p class="hero-kicker" id="hero-kicker">) */
+.hero.hs .hero-kicker { margin: -10px 0 20px; font-size: 11px; letter-spacing: .28em; }
 
 .hero.hs .hero-lead {
   max-width: 31em;
@@ -91,7 +92,9 @@
   transition: max-height .9s var(--hs-ease), opacity .5s, margin .9s var(--hs-ease);
 }
 .hs-morerow .hero-more { margin: 0; }
-.hero.hs:not([data-hs="0"]) .hs-morerow { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
+/* «Читать подробнее» о компании виден на обоих шагах; «Дальше» — только на шаге 0 */
+.hero.hs:not([data-hs="0"]) .hs-morerow .hs-next0 { display: none; }
+.hero.hs:not([data-hs="0"]) .hs-morerow { margin-top: 6px; }
 .hs-next {
   display: inline-flex;
   align-items: center;
@@ -104,6 +107,17 @@
   color: var(--hs-navy);
   cursor: pointer;
 }
+.hs-next1 {
+  order: 6;
+  align-self: flex-start;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height .9s var(--hs-ease), opacity .6s .3s, margin .9s var(--hs-ease);
+}
+.hs-next1 { display: none; }
 .hs-arrow { display: inline-block; animation: hs-nudge 2.2s var(--hs-ease) infinite; }
 @keyframes hs-nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(5px); } }
 
@@ -123,7 +137,7 @@
 
 .hero.hs .rail-row {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 110px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
   max-height: 0;
@@ -135,9 +149,10 @@
   transition: opacity .9s var(--hs-ease), transform .9s var(--hs-ease), filter .9s var(--hs-ease), max-height 1s var(--hs-ease), margin 1s var(--hs-ease);
 }
 .hero.hs .rail-row + .rail-row { margin-top: 0; }
-.hero.hs[data-hs="1"] .rail-row:nth-child(1),
-.hero.hs[data-hs="2"] .rail-row,
-.hero.hs[data-hs="3"] .rail-row {
+/* порядок показа: сначала капсулы (2-й ряд в разметке), в конце «А также хлорофилл» (1-й) */
+.hero.hs .rail-row:nth-child(2) { order: 1; }
+.hero.hs .rail-row:nth-child(1) { order: 2; }
+.hero.hs[data-hs="1"] .rail-row {
   max-height: 20em;
   overflow: visible;
   opacity: 1;
@@ -145,8 +160,7 @@
   filter: none;
   pointer-events: auto;
 }
-.hero.hs[data-hs="2"] .rail-row + .rail-row,
-.hero.hs[data-hs="3"] .rail-row + .rail-row { margin-top: 22px; }
+.hero.hs[data-hs="1"] .rail-row:nth-child(1) { margin-top: 18px; }
 
 .hero.hs .rail-label {
   flex: none;
@@ -165,9 +179,11 @@
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--hs-line);
-  background: rgba(255, 255, 255, .72);
+  padding: 0 16px;
+  border: 1px solid rgba(26, 28, 51, .08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 1px 2px rgba(26, 28, 51, .04), 0 4px 14px rgba(26, 28, 51, .05);
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.2;
@@ -179,13 +195,12 @@
   transition: opacity .6s var(--hs-ease), transform .6s var(--hs-ease), background .2s, border-color .2s;
 }
 .hero.hs .flavor-rail a:hover,
-.hero.hs .flavor-rail a.is-on { background: #fff; border-color: var(--hs-navy); color: var(--hs-navy); box-shadow: none; }
+.hero.hs .flavor-rail a.is-on,
+.hero.hs .flavor-rail a.hs-cur { background: #fff; border-color: rgba(26, 28, 51, .22); color: var(--hs-navy); box-shadow: 0 2px 4px rgba(26, 28, 51, .05), 0 10px 22px rgba(26, 28, 51, .09); transform: translateY(-1px); }
 .hero.hs .flavor-rail a:focus-visible,
 .hs-next:focus-visible,
 .hs-dots button:focus-visible { outline: 2px solid var(--hs-gold); outline-offset: 2px; }
-.hero.hs[data-hs="1"] .rail-row:nth-child(1) a,
-.hero.hs[data-hs="2"] .rail-row a,
-.hero.hs[data-hs="3"] .rail-row a { opacity: 1; transform: none; }
+.hero.hs[data-hs="1"] .rail-row a { opacity: 1; transform: none; }
 /* плашки выплывают по очереди */
 .hero.hs .rail-links a:nth-child(1) { transition-delay: 150ms; }
 .hero.hs .rail-links a:nth-child(2) { transition-delay: 200ms; }
@@ -232,7 +247,7 @@
   justify-content: flex-start;
   transition: opacity .9s var(--hs-ease) .1s, transform .9s var(--hs-ease) .1s, filter .9s var(--hs-ease) .1s, max-height 1s var(--hs-ease), margin 1s var(--hs-ease);
 }
-.hero.hs[data-hs="3"] .actions {
+.hero.hs[data-hs="1"] .actions {
   max-height: 12em;
   margin-top: 26px;
   overflow: visible;
@@ -274,69 +289,351 @@
 }
 .hs-dots button.on::before { background: var(--hs-navy); transform: scale(1.5); }
 
-/* ---------- мало места (телефон, низкий экран): только текущий ряд ---------- */
-.hero.hs.hs-compact[data-hs="2"] .rail-row:nth-child(1),
-.hero.hs.hs-compact[data-hs="3"] .rail-row {
-  max-height: 0;
-  margin-top: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(-18px);
-  pointer-events: none;
-}
-.hero.hs.hs-compact[data-hs="2"] .rail-row + .rail-row { margin-top: 0; }
-.hero.hs.hs-compact[data-hs="3"] .flavor-rail { max-height: 0; margin-top: 0; overflow: hidden; }
-.hero.hs.hs-compact[data-hs="3"] .actions { margin-top: 14px; }
+/* ---------- мало места (невысокий экран): плашки и отступы мельче ---------- */
+.hero.hs.hs-compact:not(.hs-stack) .hero-brand { margin-bottom: 14px; }
+.hero.hs.hs-compact:not(.hs-stack) .flavor-rail a { min-height: 34px; padding: 0 13px; font-size: 13px; }
+.hero.hs.hs-compact:not(.hs-stack) .rail-links { gap: 6px; }
+.hero.hs.hs-compact:not(.hs-stack)[data-hs="1"] .rail-row:nth-child(1) { margin-top: 12px; }
+.hero.hs.hs-compact:not(.hs-stack)[data-hs="1"] .actions { margin-top: 16px; }
+.hero.hs.hs-compact:not(.hs-stack):not([data-hs="0"]) .flavor-rail { margin-top: 14px; }
 
-/* ---------- телефон ---------- */
-@media (max-width: 800px) {
-  .hero.hs {
-    grid-template-columns: 1fr;
-    align-items: end;
-    text-align: left;
-    padding-top: 0;
-    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
-  }
-  .hs-vis {
-    left: calc(50% - 50vw);
-    right: calc(50% - 50vw);
-    width: auto;
-    top: var(--hs-nav, 64px);
-    bottom: auto;
-    height: 48svh;
-  }
-  .hs-vis canvas {
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  }
-  .hero.hs .hero-copy { align-items: flex-start; text-align: left; padding-bottom: 46px; }
-  .hero.hs .hero-brand { justify-content: flex-start; margin-bottom: 12px; }
-  .hero.hs .hero-logo { width: 150px; }
-  .hero.hs:not([data-hs="0"]) .hero-logo { width: 110px; }
-  .hero.hs .hero-lead p { font-size: .9rem; line-height: 1.55; }
-  .hero.hs[data-hs="0"] .hero-lead p:first-child {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-  }
-  .hero.hs .hero-lead p:not(:first-child) { display: none; }
-  .hero.hs:not([data-hs="0"]) .hero-lead { max-height: 0; }
-  .hero.hs .rail-row { grid-template-columns: 1fr; gap: 8px; }
-  .hero.hs .rail-label { padding-top: 0; }
-  .hero.hs .rail-row,
-  .hero.hs .rail-links,
-  .hero.hs .actions { justify-content: flex-start; }
-  .hs-dots {
-    top: auto;
-    bottom: 2px;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    flex-direction: row;
-  }
+/* ---------- телефон и планшет «стоя»: картинка над текстом (класс .hs-stack ставит скрипт) ---------- */
+.hero.hs.hs-stack {
+  grid-template-columns: 1fr;
+  align-items: end;
+  text-align: left;
+  padding-top: 0;
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+.hero.hs.hs-stack .hs-vis {
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  width: auto;
+  top: 0;
+  bottom: 0;
+  height: auto;
+}
+.hero.hs.hs-stack .hs-vis canvas { -webkit-mask-image: none; mask-image: none; }
+.hero.hs.hs-stack .hero-stage { display: none; }
+.hero.hs.hs-stack .hero-copy { align-items: flex-start; text-align: left; padding-bottom: 50px; width: 100%; max-width: 640px; }
+.hero.hs.hs-stack .hero-brand { justify-content: flex-start; margin-bottom: 12px; }
+.hero.hs.hs-stack .hero-logo { width: clamp(150px, 24vw, 220px); }
+.hero.hs.hs-stack .hero-kicker { margin: -6px 0 14px; }
+.hero.hs.hs-stack .hero-lead p { font-size: .9rem; line-height: 1.55; }
+.hero.hs.hs-stack[data-hs="0"] .hero-lead p:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.hero.hs.hs-stack .hero-lead p:not(:first-child) { display: none; }
+.hero.hs.hs-stack:not([data-hs="0"]) .hero-lead { max-height: 3em; }
+@media (max-width: 600px) { .hero.hs.hs-stack:not([data-hs="0"]) .hero-lead { max-height: 0; } }   /* телефон: на шаге 1 текст свёрнут, кнопка «Читать подробнее» остаётся */
+.hero.hs.hs-stack .flavor-rail a { min-height: 38px; padding: 0 13px; font-size: 14px; }
+.hero.hs.hs-stack .rail-row { grid-template-columns: 1fr; gap: 9px; }
+.hero.hs.hs-stack .rail-label { padding-top: 0; }
+.hero.hs.hs-stack .rail-row,
+.hero.hs.hs-stack .rail-links { justify-content: flex-start; }
+.hero.hs.hs-stack:not([data-hs="0"]) .flavor-rail { margin-top: 16px; }
+/* «где купить»: «Смотреть продукты» во всю ширину, Wildberries и Ozon рядом */
+.hero.hs.hs-stack .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 460px;
+}
+.hero.hs.hs-stack .actions > :first-child { grid-column: 1 / -1; }
+.hero.hs.hs-stack .actions .btn {
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 11px;
+  letter-spacing: .05em;
+  white-space: normal;
+  line-height: 1.2;
+}
+.hero.hs.hs-stack[data-hs="1"] .actions { margin-top: 16px; }
+.hero.hs.hs-stack .hs-dots {
+  top: auto;
+  bottom: 4px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: row;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero.hs *, .hs-vis { transition-duration: .01s !important; animation: none !important; }
 }
+
+/* кнопки первого экрана — «таблетки» */
+.hero.hs .btn, .hs-morerow .hero-more { border-radius: 999px; }
+
+/* ---------- живая стрелка вниз: зовёт листать ---------- */
+.hs-cue {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(18px, 2.5vh);
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgba(26, 28, 51, .06), 0 10px 26px rgba(26, 28, 51, .12);
+  overflow: hidden;
+  transition: opacity .4s, transform .4s var(--hs-ease);
+}
+.hs-cue svg:not(.hs-ring) { position: relative; z-index: 2; width: 22px; height: 22px; animation: hs-cue-bob 1.8s var(--hs-ease) infinite; }
+/* блик, пробегающий по кнопке */
+.hs-cue::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%);
+  transform: translateX(-70%);
+  animation: hs-cue-shine 2.8s ease-in-out infinite;
+}
+/* мягкая волна вокруг */
+.hs-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(141, 115, 68, .45);
+  animation: hs-cue-ring 2.2s ease-out infinite;
+}
+.hs-cue:hover { transform: translateY(-2px); }
+.hs-cue:focus-visible { outline: 2px solid var(--hs-gold); outline-offset: 3px; }
+.hero.hs.hs-busy .hs-cue { opacity: .35; }
+@keyframes hs-cue-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes hs-cue-shine { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
+@keyframes hs-cue-ring { 0% { box-shadow: 0 0 0 0 rgba(141, 115, 68, .4); } 100% { box-shadow: 0 0 0 16px rgba(141, 115, 68, 0); } }
+.hero.hs.hs-stack .hs-cue { left: auto; right: 14px; margin-left: 0; bottom: 10px; width: 48px; height: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  .hs-cue svg:not(.hs-ring), .hs-cue::before, .hs-cue::after { animation: none; }
+}
+
+/* ---------- загрузка ролика: полоса вверху и кольцо вокруг стрелки ---------- */
+.hs-load {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  transition: opacity .6s .3s;
+}
+.hs-load i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #c4ae86, #8d7344 60%, #232552);
+  box-shadow: 0 0 8px rgba(141, 115, 68, .5);
+  transition: width .3s ease;
+}
+.hs-load.done { opacity: 0; }
+.hs-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  z-index: 1;
+  transition: opacity .6s .2s;
+}
+.hs-ring circle {
+  fill: none;
+  stroke: #8d7344;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 157.1;
+  stroke-dashoffset: 157.1;
+  transition: stroke-dashoffset .3s ease;
+}
+.hero.hs-loaded .hs-ring { opacity: 0; }
+
+/* ---------- вариант «b»: подпись под товаром (по нажатию — карточка товара) ---------- */
+.hs-cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(26, 28, 51, .08);
+  font: 500 14px/1.2 var(--font, Inter, system-ui, sans-serif);
+  color: var(--hs-navy);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.hs-cap.on { opacity: 1; }
+.hs-cap small { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--hs-gold); }
+.hs-cap:hover { background: #fff; }
+.hs-cap:focus-visible { outline: 2px solid var(--hs-gold); outline-offset: 2px; }
+.hero.hs-stack .hs-cap { padding: 7px 13px; font-size: 13px; }
+
+/* ---------- ВРЕМЕННО: переключатель «Справа: Ролик / Товары» (убирается в hero-steps.js: SWITCHER = false) ---------- */
+.hs-switch {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--hs-nav, 64px) + 16px);
+  right: calc(50% - 50vw + 18px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 12px;
+  border: 1px dashed rgba(141, 115, 68, .6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font: 500 12px/1 var(--font, Inter, system-ui, sans-serif);
+  color: #6d6a63;
+}
+.hs-switch button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  color: var(--hs-navy);
+  cursor: pointer;
+}
+.hs-switch button.on { background: var(--hs-navy); color: #fff; }
+.hero.hs-stack .hs-switch { top: calc(var(--hs-nav, 64px) + 10px); right: calc(50% - 50vw + 10px); }
+
+/* ---------- телефон: ряды плашек — одной лентой, листается пальцем вбок (экономит высоту, картинке больше места) ---------- */
+@media (max-width: 600px) {
+  .hero.hs.hs-stack .rail-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-right: -24px;
+    padding: 2px 24px 6px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .hero.hs.hs-stack .rail-links::-webkit-scrollbar { display: none; }
+  .hero.hs.hs-stack .flavor-rail a { flex: none; white-space: nowrap; }
+}
+/* телефон «лёжа» (низкий экран) */
+.hero.hs.hs-tiny .hero-logo { width: 130px; }
+.hero.hs.hs-tiny .hero-brand { margin-bottom: 10px; }
+.hero.hs.hs-tiny .hero-kicker { margin: -6px 0 10px; font-size: 9px; }
+.hero.hs.hs-tiny .hero-lead p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .85rem; }
+.hero.hs.hs-tiny .hero-lead p:not(:first-child) { display: none; }
+.hero.hs.hs-tiny:not([data-hs="0"]) .hero-lead { max-height: 0; }
+.hero.hs.hs-tiny .rail-row { grid-template-columns: 1fr; gap: 6px; }
+.hero.hs.hs-tiny .rail-label { padding-top: 0; }
+.hero.hs.hs-tiny .rail-links { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; scrollbar-width: none; }
+.hero.hs.hs-tiny .rail-links::-webkit-scrollbar { display: none; }
+.hero.hs.hs-tiny .flavor-rail a { flex: none; white-space: nowrap; min-height: 34px; font-size: 13px; }
+.hero.hs.hs-tiny:not([data-hs="0"]) .flavor-rail { margin-top: 12px; }
+.hero.hs.hs-tiny[data-hs="1"] .actions { margin-top: 10px; }
+.hero.hs.hs-tiny .actions .btn { min-height: 38px; }
+.hero.hs.hs-tiny .hs-switch { top: calc(var(--hs-nav, 64px) + 6px); }
+@media (max-height: 700px) {
+  .hero.hs.hs-stack[data-hs="0"] .hero-lead p:first-child { -webkit-line-clamp: 3; }
+}
+.hero.hs.hs-tiny { min-height: 0; padding-top: calc(var(--hs-nav, 64px) + 4px); padding-bottom: 6px; }
+.hero.hs.hs-tiny .hs-next1 { display: none; }
+.hero.hs.hs-tiny:not([data-hs="0"]) .hero-kicker { display: none; }
+.hero.hs.hs-tiny .actions { gap: 6px; }
+.hero.hs.hs-tiny .actions .btn { min-height: 34px; padding: 0 12px; font-size: 10px; }
+
+/* ---------- авто-переход: полоска под «Дальше» (3 с) ---------- */
+.hs-next { position: relative; }
+.hs-autobar {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(26, 28, 51, .1);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .4s;
+}
+.hs-autobar b { display: block; height: 100%; background: var(--hs-gold); transform-origin: left; transform: scaleX(0); }
+.hero.hs.hs-auto .hs-autobar { opacity: 1; }
+
+/* ---------- вариант «b»: «Подробнее →» и полоска до смены товара ---------- */
+.hs-cap { overflow: hidden; }
+.hs-cap i { font-style: normal; font-size: 12px; color: #6d6a63; margin-left: 4px; }
+.hs-cap-arr { color: var(--hs-gold); transition: transform .25s; }
+.hs-cap:hover .hs-cap-arr { transform: translateX(3px); }
+.hs-cap-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hs-gold);
+  opacity: .55;
+  transform-origin: left;
+  transform: scaleX(0);
+  text-decoration: none;
+}
+.hero.hs-stack .hs-cap-bar { left: 13px; right: 13px; bottom: 3px; }
+
+/* ---------- фоном — тот же ролик, еле заметно, на весь первый экран (вариант «a») ---------- */
+.hs-bgv {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero.hs-ready .hs-bgv { opacity: .22; }
+.hs-bgv canvas { width: 100%; height: 100%; filter: blur(16px) saturate(.85); transform: scale(1.08); }
+.hero.hs-stack .hs-bgv { opacity: 0 !important; }   /* на телефоне ролик и так на весь экран */
+
+/* ---------- у крупного логотипа: мягкое белое свечение и еле заметные формулы ---------- */
+.hero.hs .hero-brand { position: relative; isolation: isolate; }
+.hero.hs .hero-brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -90px;
+  right: -110px;
+  top: -70px;
+  bottom: -60px;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, .9), rgba(255, 255, 255, .45) 55%, rgba(255, 255, 255, 0)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%23232552' stroke-opacity='.12' stroke-width='1.1'%3E%3Cpath d='M50 40l22 13v26l-22 13-22-13V53z'/%3E%3Cpath d='M55 50.5l14 8.2M55 81.5l14-8.2M33.5 57v20'/%3E%3Cpath d='M72 53l22-13 22 13M116 53v26M94 92l22-13'/%3E%3Cpath d='M180 120l18 10.5v21l-18 10.5-18-10.5v-21z'/%3E%3Cpath d='M198 130.5l20-11.5M218 119v-22M162 151.5l-20 11.5M142 163v18'/%3E%3Cpath d='M30 170l14 22h-28z'/%3E%3Cpath d='M44 192l26-8M70 184l10 18'/%3E%3Cpath d='M210 30l12 7v14l-12 7-12-7V37z'/%3E%3C/g%3E%3Cg fill='%23232552' fill-opacity='.08'%3E%3Ccircle cx='50' cy='40' r='2.4'/%3E%3Ccircle cx='116' cy='53' r='2.4'/%3E%3Ccircle cx='94' cy='92' r='2.4'/%3E%3Ccircle cx='218' cy='97' r='2.4'/%3E%3Ccircle cx='142' cy='181' r='2.4'/%3E%3Ccircle cx='80' cy='202' r='2.4'/%3E%3Ccircle cx='222' cy='51' r='2'/%3E%3C/g%3E%3Cg fill='%23232552' fill-opacity='.06' font-family='Georgia,serif' font-size='11'%3E%3Ctext x='122' y='50'%3EOH%3C/text%3E%3Ctext x='224' y='94'%3EMg%3C/text%3E%3Ctext x='84' y='212'%3EC%E2%82%86H%E2%82%88O%E2%82%86%3C/text%3E%3Ctext x='150' y='196'%3ENH%E2%82%82%3C/text%3E%3C/g%3E%3C/svg%3E") center / 260px 220px repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  animation: hs-glow 7s ease-in-out infinite;
+}
+@keyframes hs-glow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.hero.hs.hs-stack .hero-brand::before { left: -40px; right: -60px; top: -40px; bottom: -30px; }
+@media (prefers-reduced-motion: reduce) { .hero.hs .hero-brand::before { animation: none; } }
