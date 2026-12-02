@@ -2104,15 +2104,22 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
 }
 .about .about-signoff { color: var(--navy); }
 .about .about-note { font-size: 14px; }
-.faq-list { margin-top: 22px; border-top: 1px solid var(--line); }
+.faq-list {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 36px;
+  align-items: start;
+}
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary {
   cursor: pointer;
   list-style: none;
-  padding: 16px 28px 16px 0;
-  font-weight: 600;
+  padding: 12px 28px 12px 0;
+  font-weight: 500;
+  font-size: 1.02rem;
   color: var(--navy);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after {
@@ -2123,7 +2130,10 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
   font-weight: 500;
 }
 .faq-item[open] summary::after { content: "–"; }
-.faq-a { padding: 0 0 16px; }
+.faq-a { padding: 0 8px 14px 0; font-size: 15px; }
+@media (max-width: 800px) {
+  .faq-list { grid-template-columns: 1fr; }
+}
 .faq-a ul, .faq-a ol, .about ul { margin: 0 0 14px; padding-left: 1.2em; color: var(--muted); }
 .faq-a li, .about li { margin: 0 0 6px; line-height: 1.55; }
 .about a, .faq a { color: var(--navy); }
@@ -2247,7 +2257,7 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
 .faq::before { background: #f3efe6; }
 .about::before { background: #f7f4ee; }
 .closer::before { background: #efe8dc; }
-.faq-item summary { font-size: 1.2rem; }
+.faq-item summary { font-size: 1.02rem; }
 .sheet,
 .contact-block,
 .tg-channel__card { border-radius: 2px; }

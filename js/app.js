@@ -1113,6 +1113,17 @@
     armJournal();
   }
 
+  const faqList = $("faq-list");
+  if (faqList) {
+    faqList.addEventListener("toggle", (e) => {
+      const item = e.target;
+      if (!item || item.tagName !== "DETAILS" || !item.open) return;
+      faqList.querySelectorAll("details[open]").forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    }, true);
+  }
+
   applyStatic();
   renderCards();
   initJournal();
