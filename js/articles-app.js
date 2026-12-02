@@ -289,6 +289,7 @@
     const map = {
       "nav-products": "nav_products",
       "nav-about": "nav_about",
+      "nav-faq": "nav_faq",
       "nav-contact": "nav_contact",
       "nav-articles": "nav_articles",
       "nav-shop": "nav_shop",

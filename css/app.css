@@ -654,24 +654,24 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
 
 /* About */
 .about {
-  width: min(720px, 100%);
+  width: min(820px, 100%);
   margin: 48px auto 0;
   padding: 48px 18px 12px;
-  text-align: center;
+  text-align: left;
 }
-.about h2 {
+.about h2, .faq h2 {
   margin: 0 0 16px;
   font-family: var(--serif);
   letter-spacing: -0.028em;
   font-weight: 600;
   font-size: clamp(1.55rem, 2.8vw, 2.1rem);
 }
-.about p {
-  margin: 0 auto 14px;
+.about p, .faq-a p, .faq-foot {
+  margin: 0 0 14px;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.65;
-  max-width: 54ch;
+  max-width: none;
 }
 
 /* Contact — clinical card */
@@ -1927,54 +1927,65 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
   border: 1px solid var(--line);
 }
 
-.about { width: min(760px, 100%); padding-top: 64px; }
-.about h2 { color: var(--navy); font-weight: 500; }
-.about h2::after {
+.about, .faq {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 64px 18px 12px;
+  text-align: left;
+}
+.about h2, .faq h2 {
+  color: var(--navy);
+  font-weight: 500;
+  text-align: left;
+}
+.about h2::after, .faq h2::after {
   content: "";
   display: block;
   width: 36px;
   height: 1px;
-  margin: 16px auto 0;
+  margin: 16px 0 0;
   background: var(--gold);
 }
-.about-facts {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  margin: 32px auto 8px;
-  padding: 0;
-  max-width: 640px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.about-facts li {
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  padding: 18px 12px;
-  box-shadow: none;
-}
-.about-facts li:last-child { border-right: 0; }
-.about-facts strong {
-  display: block;
+.about h3 {
+  margin: 28px 0 10px;
   font-family: var(--serif);
-  font-size: 1.55rem;
+  font-size: 1.35rem;
   font-weight: 500;
   color: var(--navy);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
-.about-facts span {
-  display: block;
-  margin-top: 6px;
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.about p, .faq-foot, .faq-a p {
+  margin: 0 0 14px;
   color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: none;
 }
+.about .about-signoff { color: var(--navy); }
+.about .about-note { font-size: 14px; }
+.faq-list { margin-top: 22px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 28px 16px 0;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  margin-right: -28px;
+  color: var(--gold);
+  font-weight: 500;
+}
+.faq-item[open] summary::after { content: "–"; }
+.faq-a { padding: 0 0 16px; }
+.faq-a ul, .faq-a ol, .about ul { margin: 0 0 14px; padding-left: 1.2em; color: var(--muted); }
+.faq-a li, .about li { margin: 0 0 6px; line-height: 1.55; }
+.about a, .faq a { color: var(--navy); }
 
 .closer {
   width: min(980px, calc(100% - 36px));
@@ -2038,10 +2049,7 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
   .hero h1 { min-height: 1.15em; }
   .hero .sub { min-height: 0; }
   .hero-still { max-width: 200px; justify-self: center; aspect-ratio: 4 / 5; }
-  .about-facts,
   .closer { grid-template-columns: 1fr; }
-  .about-facts li { border-right: 0; border-bottom: 1px solid var(--line); }
-  .about-facts li:last-child { border-bottom: 0; }
   .rail-row { justify-content: center; }
   .rail-label { flex-basis: auto; padding: 0; }
   .rail-links { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; min-width: 0; }

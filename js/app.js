@@ -94,6 +94,7 @@
     const map = {
       "nav-products": "nav_products",
       "nav-about": "nav_about",
+      "nav-faq": "nav_faq",
       "nav-contact": "nav_contact",
       "nav-telegram": "nav_telegram",
       "nav-articles": "nav_articles",
@@ -111,21 +112,12 @@
       "sec-caps-kicker": "sec_caps_kicker",
       "sec-caps": "sec_caps",
       "sec-soon": "section_soon",
-      "fact-mark-1": "fact_mark_1",
-      "fact-cap-1": "fact_cap_1",
-      "fact-cap-2": "fact_cap_2",
-      "fact-mark-2": "fact_mark_2",
-      "fact-mark-3": "fact_mark_3",
-      "fact-cap-3": "fact_cap_3",
       "journal-teaser-kicker": "journal_teaser_kicker",
       "journal-teaser-title": "journal_teaser_title",
       "journal-teaser-lead": "journal_teaser_lead",
       "journal-teaser-cta": "journal_teaser_cta",
       "journal-teaser-all": "journal_teaser_all",
       "modal-close-2": "modal_close",
-      "about-title": "about_title",
-      "about-body": "about_body",
-      "about-body-2": "about_body_2",
       "contact-title": "contact_title",
       "contact-body": "contact_body",
       "footer-text": "footer",
@@ -138,6 +130,7 @@
       const el = $(id);
       if (el) el.textContent = t(key);
     });
+    if (window.renderHorbiAbout) window.renderHorbiAbout(lang);
     const fa = $("footer-articles");
     if (fa) fa.href = `articles.html?lang=${lang}`;
     const fp = $("footer-privacy");

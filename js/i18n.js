@@ -2,7 +2,8 @@
 window.HORBI_I18N = {
   en: {
     nav_products: "Products",
-    nav_about: "About",
+    nav_about: "About us",
+    nav_faq: "FAQ",
     nav_shop: "Wildberries",
     nav_ozon: "Ozon",
     nav_telegram: "Telegram",
@@ -95,6 +96,7 @@ window.HORBI_I18N = {
   de: {
     nav_products: "Produkte",
     nav_about: "Über uns",
+    nav_faq: "Fragen",
     nav_shop: "Wildberries",
     nav_ozon: "Ozon",
     nav_telegram: "Telegram",
@@ -186,7 +188,8 @@ window.HORBI_I18N = {
   },
   ru: {
     nav_products: "Продукты",
-    nav_about: "О бренде",
+    nav_about: "О нас",
+    nav_faq: "Вопросы",
     nav_shop: "Wildberries",
     nav_ozon: "Ozon",
     nav_telegram: "Telegram",
@@ -278,7 +281,8 @@ window.HORBI_I18N = {
   },
   it: {
     nav_products: "Prodotti",
-    nav_about: "Il brand",
+    nav_about: "Chi siamo",
+    nav_faq: "Domande",
     nav_shop: "Wildberries",
     nav_ozon: "Ozon",
     nav_telegram: "Telegram",
