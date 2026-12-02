@@ -87,7 +87,7 @@ window.HORBI_I18N = {
     footer_cookies: "Cookies",
     footer_telegram: "Telegram",
     footer_disclaimer:
-      "Product information on this website is for general reference only and may differ from packaging, labeling or the product as sold. Always follow the label and instructions of the product you purchase.",
+      "Product information on this website is for general reference only. It is not medical advice, a prescription, or a claim that a food supplement is a medicine. Composition, dose, how to use it, contraindications, shelf life and storage are printed on the pack of the specific product and may differ from the text on this site, a marketplace card, the marking, or the batch actually supplied. Before use, follow the label and the instructions of the product you bought. Food supplements are not medicinal products.",
     photo_soon: "Photo coming soon",
     seo_title: "HÖRBI — Liquid Chlorophyll & Food Supplements | Five tastes, 500 ml",
     seo_description:
@@ -183,7 +183,7 @@ window.HORBI_I18N = {
     footer_cookies: "Cookies",
     footer_telegram: "Telegram",
     footer_disclaimer:
-      "Produktinformationen auf dieser Website dienen nur der allgemeinen Orientierung und können von Verpackung, Kennzeichnung oder dem tatsächlich gelieferten Produkt abweichen. Maßgeblich sind Etikett und Gebrauchshinweise des erworbenen Produkts.",
+      "Die Produktangaben auf dieser Website dienen nur der allgemeinen Orientierung. Sie sind keine medizinische Empfehlung, keine Verordnung und keine Aussage, dass ein Nahrungsergänzungsmittel ein Arzneimittel ist. Zusammensetzung, Dosis, Anwendung, Gegenanzeigen, Haltbarkeit und Lagerung stehen auf der Packung des jeweiligen Produkts und können vom Text auf der Website, von der Marktplatzkarte, von der Kennzeichnung oder von der tatsächlich gelieferten Charge abweichen. Vor der Anwendung gelten Etikett und Hinweise des gekauften Produkts. Nahrungsergänzungsmittel sind keine Arzneimittel.",
     photo_soon: "Foto folgt",
     seo_title: "HÖRBI — Flüssigchlorophyll & Nahrungsergänzung | Fünf Geschmäcker, 500 ml",
     seo_description:
@@ -279,7 +279,7 @@ window.HORBI_I18N = {
     footer_cookies: "Cookie",
     footer_telegram: "Telegram",
     footer_disclaimer:
-      "Сведения о продуктах на сайте носят ознакомительный характер и могут отличаться от упаковки, маркировки или фактически поставляемого товара. Ориентируйтесь на этикетку и инструкцию к приобретённому продукту.",
+      "Сведения о продуктах на этом сайте носят ознакомительный характер. Они не являются медицинской рекомендацией, назначением или утверждением, что биологически активная добавка — лекарственное средство. Состав, доза, способ применения, противопоказания, срок годности и условия хранения указаны на упаковке конкретного товара и могут отличаться от текста на сайте, карточки на маркетплейсе, маркировки или фактически поставленной партии. Перед применением ориентируйтесь на этикетку и инструкцию к приобретённому продукту. Биологически активные добавки к пище не являются лекарственными средствами.",
     photo_soon: "Фото скоро",
     seo_title: "HÖRBI — жидкий хлорофилл и БАДы | пять вкусов, 500 мл",
     seo_description:
@@ -375,7 +375,7 @@ window.HORBI_I18N = {
     footer_cookies: "Cookie",
     footer_telegram: "Telegram",
     footer_disclaimer:
-      "Le informazioni sui prodotti presenti sul sito hanno carattere informativo e possono differire da confezione, etichetta o prodotto effettivamente fornito. Fate riferimento all’etichetta e alle istruzioni del prodotto acquistato.",
+      "Le informazioni sui prodotti di questo sito hanno solo carattere informativo. Non sono un consiglio medico, una prescrizione, né l’affermazione che un integratore sia un medicinale. Composizione, dose, modo d’uso, controindicazioni, scadenza e conservazione sono indicati sulla confezione del singolo prodotto e possono differire dal testo del sito, dalla scheda sul marketplace, dalla marcatura o dal lotto effettivamente fornito. Prima dell’uso fate riferimento all’etichetta e alle istruzioni del prodotto acquistato. Gli integratori alimentari non sono medicinali.",
     photo_soon: "Foto in arrivo",
     seo_title: "HÖRBI — Clorofilla liquida e integratori | cinque gusti, 500 ml",
     seo_description:
