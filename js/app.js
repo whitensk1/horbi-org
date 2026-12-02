@@ -221,7 +221,7 @@
     const capsGrid = $("grid-caps");
     const capsBlock = document.querySelector(".caps-block");
     if (capsGrid) {
-      capsGrid.innerHTML = caps.map(cardHTML).join("");
+      capsGrid.innerHTML = caps.map(cardHTML).join("") + capsuleGhostsHTML(capsGrid, caps.length);
       capsGrid.hidden = caps.length === 0;
     }
     if (capsBlock) capsBlock.hidden = caps.length === 0;
@@ -243,6 +243,40 @@
       });
     });
     renderFlavorRail();
+    scheduleCapsuleGhosts();
+  }
+
+  function gridColumns(grid) {
+    const cols = getComputedStyle(grid).gridTemplateColumns;
+    if (!cols || cols === "none") return 1;
+    return cols.split(" ").filter((part) => part && part !== "0px").length || 1;
+  }
+
+  function capsuleGhostsHTML(grid, count) {
+    const cols = gridColumns(grid);
+    const rest = count % cols;
+    const need = rest === 0 ? 0 : cols - rest;
+    if (!need) return "";
+    let html = "";
+    for (let i = 0; i < need; i++) {
+      const fade = (0.66 * (1 - i / need)).toFixed(2);
+      html += `<article class="card card-capsule card-soon-ghost" style="--ghost:${fade}" aria-hidden="true"><div class="card-media"><span class="soon-ghost-word">${esc(t("soon_badge"))}</span></div></article>`;
+    }
+    return html;
+  }
+
+  let ghostTimer = 0;
+  function scheduleCapsuleGhosts() {
+    window.clearTimeout(ghostTimer);
+    ghostTimer = window.setTimeout(refitCapsuleGhosts, 80);
+  }
+
+  function refitCapsuleGhosts() {
+    const grid = $("grid-caps");
+    if (!grid || grid.hidden) return;
+    const real = grid.querySelectorAll(".card:not(.card-soon-ghost)").length;
+    grid.querySelectorAll(".card-soon-ghost").forEach((el) => el.remove());
+    grid.insertAdjacentHTML("beforeend", capsuleGhostsHTML(grid, real));
   }
 
   const HERO_CAP_KEYS = {
@@ -931,6 +965,7 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
+  window.addEventListener("resize", scheduleCapsuleGhosts);
 
   applyStatic();
   renderCards();

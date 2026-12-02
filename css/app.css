@@ -1844,6 +1844,35 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
   outline: 1px solid var(--navy);
   outline-offset: 3px;
 }
+.card-soon-ghost {
+  cursor: default;
+  pointer-events: none;
+  background: #e4e0d8;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: var(--ghost, 0.4);
+}
+.card-soon-ghost:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.card-soon-ghost .card-media {
+  background: transparent;
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+}
+.soon-ghost-word {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8d877c;
+}
 .card-sku {
   font-size: 10px;
   font-weight: 650;
