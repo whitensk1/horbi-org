@@ -479,21 +479,7 @@
   #about .ab-tab.on { background: #fff; color: #1d1f47; border-color: #fff; }
 }
 
-/* ---------- «пружинная» прокрутка по блокам (компьютер) ----------
-   Браузер мягко доводит страницу до начала ближайшего блока, когда прокрутка остановилась рядом.
-   Внутри длинных блоков (капсулы, вопросы) можно свободно листать — тип proximity не держит силой. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-  .hero,
-  #products,
-  .sec-head-caps,
-  #journal,
-  #about,
-  #faq,
-  #contact,
-  .foot { scroll-snap-align: start; scroll-margin-top: 84px; }
-  .hero { scroll-margin-top: 0; }
-}
+/* Прокрутка свободная: страница не прилипает к началу блока и не возвращает наверх. */
 
 /* ---------- соцсети: Telegram — голубой значок, Max и VK — серые «скоро» ---------- */
 .nav-soon { color: #9a9aa6; cursor: default; }

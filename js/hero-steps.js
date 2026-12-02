@@ -271,7 +271,7 @@
     wheelT = now; lastAbs = ad;
     if (!atTop() || modalOpen() || e.ctrlKey) return;
     var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
-    if (!dir || (dir < 0 && stage === 0)) return;
+    if (!dir || dir > 0 || stage === 0) return;
     e.preventDefault();
     if (used) return;
     if (busy()) { used = true; return; }
@@ -288,20 +288,19 @@
     if (ty === null || !atTop() || modalOpen()) return;
     var dy = ty - e.touches[0].clientY, dx = tx0 - e.touches[0].clientX;
     if (Math.abs(dx) > Math.abs(dy)) return;
-    if (dy > 0 || (dy < 0 && stage > 0)) e.preventDefault();
+    if (dy < 0 && stage > 0) e.preventDefault();
   }, { passive: false });
   window.addEventListener("touchend", function (e) {
     if (ty === null) return;
     var dy = ty - e.changedTouches[0].clientY, dx = tx0 - e.changedTouches[0].clientX;
     ty = null;
-    if (atTop() && !modalOpen() && Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(dy > 0 ? 1 : -1);
+    if (atTop() && !modalOpen() && dy < -40 && Math.abs(dy) > Math.abs(dx)) step(-1);
   }, { passive: true });
 
   window.addEventListener("keydown", function (e) {
     if (!atTop() || modalOpen()) return;
     if (e.target && e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
-    if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); step(1); }
-    else if ((e.key === "ArrowUp" || e.key === "PageUp") && stage > 0) { e.preventDefault(); step(-1); }
+    if ((e.key === "ArrowUp" || e.key === "PageUp") && stage > 0) { e.preventDefault(); step(-1); }
   });
 
   // ---------- рисование ----------
