@@ -509,19 +509,40 @@
 
     <section class="contact-panel" id="contact" aria-labelledby="contact-title">
       <div class="contact-panel-copy">
-        <h2 id="contact-title">Сотрудничество</h2>
-        <p id="contact-body">По вопросам партнёрства и оптовых заказов — свяжитесь с нами.</p>
-      </div>
-      <div class="contact-panel-actions">
-        <a class="contact-action" id="contact-link" href="https://dluck.ru/#kontact" target="_blank" rel="noopener">
-          <span class="contact-action-name">Сотрудничество</span>
-          <span class="contact-action-go" id="contact-cta">Написать</span>
-        </a>
-        <a class="contact-action" id="tg-channel-link" href="https://t.me/horbiorg" target="_blank" rel="noopener">
-          <span class="contact-action-name" id="tg-channel-title">HÖRBI в Telegram</span>
-          <span class="contact-action-go">@horbiorg</span>
+        <h2 id="contact-title">Контакты</h2>
+        <p id="contact-body">По вопросам сотрудничества: если вы производитель или дистрибьютор и хотите работать с нами.</p>
+        <a class="contact-tg" id="tg-channel-link" href="https://t.me/horbiorg" target="_blank" rel="noopener">
+          <span id="tg-channel-title">HÖRBI в Telegram</span>
+          <span>@horbiorg</span>
         </a>
       </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <fieldset class="contact-reasons">
+          <legend id="contact-reason-label">Причина</legend>
+          <label class="contact-reason">
+            <input type="radio" name="reason" value="maker" required />
+            <span id="contact-reason-maker">Вы производитель и хотите, чтобы мы стали вашим дистрибьютором</span>
+          </label>
+          <label class="contact-reason">
+            <input type="radio" name="reason" value="distributor" />
+            <span id="contact-reason-dist">Вы дистрибьютор и хотите, чтобы мы стали вашим партнёром</span>
+          </label>
+        </fieldset>
+        <label class="contact-field">
+          <span id="contact-name-label">Имя</span>
+          <input type="text" name="name" id="contact-name" autocomplete="name" required />
+        </label>
+        <label class="contact-field">
+          <span id="contact-phone-label">Телефон</span>
+          <input type="tel" name="phone" id="contact-phone" autocomplete="tel" required />
+        </label>
+        <label class="contact-field">
+          <span id="contact-comment-label">Комментарий</span>
+          <textarea name="comment" id="contact-comment" rows="4"></textarea>
+        </label>
+        <button type="submit" class="btn btn-fill" id="contact-send">Отправить</button>
+        <p class="contact-status" id="contact-status" role="status" hidden></p>
+      </form>
     </section>
   </main>
 

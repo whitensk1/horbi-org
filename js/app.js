@@ -121,6 +121,13 @@
       "modal-close-2": "modal_close",
       "contact-title": "contact_title",
       "contact-body": "contact_body",
+      "contact-reason-label": "contact_reason_label",
+      "contact-reason-maker": "contact_reason_maker",
+      "contact-reason-dist": "contact_reason_dist",
+      "contact-name-label": "contact_name_label",
+      "contact-phone-label": "contact_phone_label",
+      "contact-comment-label": "contact_comment_label",
+      "contact-send": "contact_send",
       "footer-text": "footer",
       "footer-privacy": "footer_privacy",
       "footer-cookies": "footer_cookies",
@@ -1110,6 +1117,56 @@
     }
     renderJournal();
     armJournal();
+  }
+
+  const DLUCK_REASONS = {
+    maker: "Сотрудничество (вы производитель и хотите чтобы мы стали вашим дистрибьютором).",
+    distributor: "Сотрудничество (вы дистрибьютор и хотите чтобы мы стали вашим партнером).",
+  };
+  const contactForm = $("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = $("contact-status");
+      const send = $("contact-send");
+      const data = new FormData(contactForm);
+      const reason = DLUCK_REASONS[data.get("reason")];
+      const name = String(data.get("name") || "").trim();
+      const phone = String(data.get("phone") || "").trim();
+      const comment = String(data.get("comment") || "").trim();
+      if (!reason || !name || !phone) return;
+      const body = new URLSearchParams();
+      body.set("formid", "288180310");
+      body.append("formservices[]", "231d507e60fd274f33829725ef10ba66");
+      body.append("formservices[]", "c9cbbb4bb461c4199930b64b013b63b2");
+      body.set("Выберите причину контакта", reason);
+      body.set("Name", name);
+      body.set("Phone", phone);
+      body.set("Textarea", "Заявка с сайта horbi.org");
+      body.set("Textarea_2", comment ? `Сайт horbi.org\n${comment}` : "Сайт horbi.org");
+      if (send) send.disabled = true;
+      try {
+        const res = await fetch("https://forms.tildacdn.com/procces/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        const json = await res.json().catch(() => ({}));
+        const ok = res.ok && json && json.message === "OK";
+        if (status) {
+          status.hidden = false;
+          status.textContent = t(ok ? "contact_ok" : "contact_err");
+        }
+        if (ok) contactForm.reset();
+      } catch (_) {
+        if (status) {
+          status.hidden = false;
+          status.textContent = t("contact_err");
+        }
+      } finally {
+        if (send) send.disabled = false;
+      }
+    });
   }
 
   const faqList = $("faq-list");
