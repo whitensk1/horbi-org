@@ -114,10 +114,10 @@
       "sec-caps": "sec_caps",
       "sec-soon": "section_soon",
       "journal-teaser-kicker": "journal_teaser_kicker",
-      "journal-teaser-title": "journal_teaser_title",
-      "journal-teaser-lead": "journal_teaser_lead",
-      "journal-teaser-cta": "journal_teaser_cta",
       "journal-teaser-all": "journal_teaser_all",
+      "journal-open": "journal_teaser_cta",
+      "press-title": "press_title",
+      "press-note": "press_note",
       "modal-close-2": "modal_close",
       "contact-title": "contact_title",
       "contact-body": "contact_body",
@@ -882,6 +882,7 @@
       localStorage.setItem("horbi_lang", lang);
       applyStatic();
       renderCards();
+      renderJournal();
       paintHero(currentHeroSlide(), false);
     });
   });
@@ -970,7 +971,150 @@
   }
   window.addEventListener("resize", scheduleCapsuleGhosts);
 
+  let journalIndex = 0;
+  let journalTimer = 0;
+  let journalReady = false;
+
+  function journalList() {
+    const data = window.HORBI_ARTICLES;
+    const list = (data && data.articles) || [];
+    return [...list].sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")));
+  }
+
+  function journalText(article) {
+    const bag = article.i18n || {};
+    return bag[lang] || bag.ru || bag.en || {};
+  }
+
+  function journalCover(article) {
+    return article.cover || article.images?.hero || "";
+  }
+
+  function renderJournal() {
+    const list = journalList();
+    const title = $("journal-slide-title");
+    if (!title || !list.length) return;
+    journalIndex = (journalIndex + list.length) % list.length;
+    const article = list[journalIndex];
+    const atx = journalText(article);
+    const kick = $("journal-slide-kicker");
+    const lead = $("journal-slide-lead");
+    const img = $("journal-slide-img");
+    if (kick) kick.textContent = atx.kicker || "";
+    title.textContent = atx.title || article.id;
+    if (lead) lead.textContent = atx.lead || "";
+    if (img) {
+      img.src = journalCover(article);
+      img.alt = atx.title || "";
+    }
+    const dots = $("journal-dots");
+    if (dots) {
+      dots.innerHTML = list
+        .map((_, i) => `<button type="button" class="journal-dot${i === journalIndex ? " is-on" : ""}" data-journal="${i}" aria-label="${i + 1}"></button>`)
+        .join("");
+    }
+    if ($("journal-overlay")?.classList.contains("is-open")) fillJournalOverlay();
+  }
+
+  function stepJournal(dir) {
+    const list = journalList();
+    if (!list.length) return;
+    journalIndex = (journalIndex + dir + list.length) % list.length;
+    renderJournal();
+  }
+
+  function fillJournalOverlay() {
+    const list = journalList();
+    const article = list[journalIndex];
+    const body = $("journal-overlay-body");
+    if (!article || !body) return;
+    const atx = journalText(article);
+    const sections = (atx.sections || [])
+      .map((s) => `<section><h3>${esc(s.h)}</h3>${s.html || ""}</section>`)
+      .join("");
+    const sources = (article.sources || [])
+      .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`)
+      .join("");
+    body.innerHTML = `
+      <img class="journal-overlay-photo" src="${esc(journalCover(article))}" alt="">
+      <p class="journal-slide-kicker">${esc(atx.kicker || "")}</p>
+      <h2 id="journal-overlay-title">${esc(atx.title || article.id)}</h2>
+      <p class="journal-overlay-lead">${esc(atx.lead || "")}</p>
+      <div class="journal-overlay-copy">${sections}</div>
+      ${sources ? `<div class="journal-overlay-sources">${sources}</div>` : ""}`;
+    const dots = $("journal-overlay-dots");
+    if (dots) {
+      dots.innerHTML = list
+        .map((_, i) => `<button type="button" class="journal-dot${i === journalIndex ? " is-on" : ""}" data-journal="${i}" aria-label="${i + 1}"></button>`)
+        .join("");
+    }
+  }
+
+  function openJournal(index) {
+    if (typeof index === "number") journalIndex = index;
+    const box = $("journal-overlay");
+    if (!box) return;
+    fillJournalOverlay();
+    box.hidden = false;
+    box.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    window.clearInterval(journalTimer);
+  }
+
+  function closeJournal() {
+    const box = $("journal-overlay");
+    if (!box) return;
+    box.classList.remove("is-open");
+    box.hidden = true;
+    document.body.style.overflow = "";
+    armJournal();
+  }
+
+  function armJournal() {
+    window.clearInterval(journalTimer);
+    if (!$("journal-slide")) return;
+    journalTimer = window.setInterval(() => {
+      if ($("journal-overlay")?.classList.contains("is-open")) return;
+      stepJournal(1);
+    }, 7000);
+  }
+
+  function initJournal() {
+    if (journalReady || !$("journal-slide")) return;
+    journalReady = true;
+    $("journal-open")?.addEventListener("click", () => openJournal());
+    $("journal-photo")?.addEventListener("click", () => openJournal());
+    $("journal-prev")?.addEventListener("click", () => { stepJournal(-1); armJournal(); });
+    $("journal-next")?.addEventListener("click", () => { stepJournal(1); armJournal(); });
+    $("journal-overlay-prev")?.addEventListener("click", () => stepJournal(-1));
+    $("journal-overlay-next")?.addEventListener("click", () => stepJournal(1));
+    $("journal-overlay-close")?.addEventListener("click", closeJournal);
+    $("journal-overlay-backdrop")?.addEventListener("click", closeJournal);
+    document.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-journal]");
+      if (!dot) return;
+      journalIndex = Number(dot.dataset.journal) || 0;
+      renderJournal();
+      armJournal();
+    });
+    document.addEventListener("keydown", (e) => {
+      const open = $("journal-overlay")?.classList.contains("is-open");
+      if (!open) return;
+      if (e.key === "Escape") closeJournal();
+      if (e.key === "ArrowRight") stepJournal(1);
+      if (e.key === "ArrowLeft") stepJournal(-1);
+    });
+    const stage = $("journal");
+    if (stage) {
+      stage.addEventListener("mouseenter", () => window.clearInterval(journalTimer));
+      stage.addEventListener("mouseleave", armJournal);
+    }
+    renderJournal();
+    armJournal();
+  }
+
   applyStatic();
   renderCards();
+  initJournal();
   startHero();
 })();
