@@ -2333,7 +2333,7 @@ h1, h2, h3, .section h2, .about h2, .contact-block h2, .hero h1 {
   transform: translateX(-50%);
   pointer-events: none;
 }
-.hero::before { background: #f3eee4; }
+.hero::before { background: var(--page); }
 .journal-stage { position: relative; }
 .journal-stage::before { background: #efe6d6; }
 .about::before { background: #f7f4ee; }
