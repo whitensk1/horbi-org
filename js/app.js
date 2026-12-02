@@ -104,6 +104,7 @@
       "tg-channel-sub": "tg_sub",
       "tg-channel-cta": "tg_cta",
       "hero-kicker": "hero_kicker",
+      "hero-more": "hero_more",
       "hero-cta": "hero_cta",
       "hero-cta2": "hero_cta2",
       "hero-cta-ozon": "hero_cta_ozon",
@@ -370,7 +371,8 @@
     const title = $("hero-title");
     const sub = $("hero-sub");
     const photo = $("hero-photo");
-    if (!title || !sub || !photo || !slide) return;
+    if (!photo || !slide) return;
+    if (!title || !sub) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const apply = () => {
       title.textContent = slide.title;
@@ -433,6 +435,7 @@
   }
 
   function startHero() {
+    if (!$("hero-photo")) return;
     paintHero(currentHeroSlide(), false);
     if (heroStarted) return;
     heroStarted = true;
@@ -464,8 +467,7 @@
           const label = p.flavorKey
             ? t(FLAVOR_KEYS[p.flavorKey] || "card_open")
             : t(HERO_CAP_KEYS[p.id] || "sec_caps");
-          const n = String(offset + i + 1).padStart(2, "0");
-          return `<a href="#products" data-open="${esc(p.id)}"><span>${n}</span>${esc(label)}</a>`;
+          return `<a href="#products" data-open="${esc(p.id)}">${esc(label)}</a>`;
         })
         .join("");
     const row = (label, html) =>
@@ -476,8 +478,9 @@
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const id = a.dataset.open;
-        const product = PRODUCTS.find((p) => p.id === id);
-        showHeroProduct(product);
+        document.querySelectorAll("#flavor-rail a[data-open]").forEach((link) => {
+          link.classList.toggle("is-on", link === a);
+        });
         const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
         if (card) {
           card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -488,9 +491,9 @@
         } else {
           $("products")?.scrollIntoView({ behavior: "smooth" });
         }
+        openProduct(id);
       });
     });
-    markHeroRail(currentHeroSlide()?.id);
   }
 
   function shopLinksHTML(p) {

@@ -180,6 +180,11 @@
     const foot = document.getElementById("faq-foot");
     if (title) title.textContent = pack.title;
     if (copy) copy.innerHTML = pack.html;
+    const lead = document.getElementById("hero-lead");
+    if (lead) {
+      const paras = pack.html.match(/<p>[\s\S]*?<\/p>/g) || [];
+      lead.innerHTML = paras.slice(0, 2).join("");
+    }
     if (faqTitle) faqTitle.textContent = pack.faqTitle;
     if (list) list.innerHTML = pack.faq;
     if (foot) foot.innerHTML = pack.faqFoot || "";
