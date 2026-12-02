@@ -139,10 +139,9 @@
     const fc = $("footer-cookies");
     if (fc) fc.href = `cookies.html?lang=${lang}`;
     const contactLink = $("contact-link");
-    if (contactLink) {
-      contactLink.href = CONTACT;
-      contactLink.textContent = t("contact_cta");
-    }
+    if (contactLink) contactLink.href = CONTACT;
+    const contactCta = $("contact-cta");
+    if (contactCta) contactCta.textContent = t("contact_cta");
     const footerTg = $("footer-telegram");
     if (footerTg) footerTg.href = TELEGRAM;
     const navTg = $("nav-telegram");

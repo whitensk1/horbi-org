@@ -67,7 +67,7 @@
   <link rel="dns-prefetch" href="https://www.wildberries.ru" />
   <link rel="dns-prefetch" href="https://www.ozon.ru" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css?v=20261127faq" />
+  <link rel="stylesheet" href="css/app.css?v=20261127foot" />
   <link rel="preload" as="image" href="media/brand/logo-white.svg" />
 
   <!-- Structured data: Organization + WebSite + Brand + Products -->
@@ -507,36 +507,22 @@
       <p class="faq-foot" id="faq-foot"></p>
     </section>
 
-    <section class="press" id="press" aria-labelledby="press-title">
-      <h2 id="press-title">О нас в интернете</h2>
-      <p id="press-note">Здесь будут ссылки на материалы о HÖRBI.</p>
-      <div class="press-links" id="press-links"></div>
+    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel-copy">
+        <h2 id="contact-title">Сотрудничество</h2>
+        <p id="contact-body">По вопросам партнёрства и оптовых заказов — свяжитесь с нами.</p>
+      </div>
+      <div class="contact-panel-actions">
+        <a class="contact-action" id="contact-link" href="https://dluck.ru/#kontact" target="_blank" rel="noopener">
+          <span class="contact-action-name">Сотрудничество</span>
+          <span class="contact-action-go" id="contact-cta">Написать</span>
+        </a>
+        <a class="contact-action" id="tg-channel-link" href="https://t.me/horbiorg" target="_blank" rel="noopener">
+          <span class="contact-action-name" id="tg-channel-title">HÖRBI в Telegram</span>
+          <span class="contact-action-go">@horbiorg</span>
+        </a>
+      </div>
     </section>
-
-    <div class="closer">
-    <section class="contact-block" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Collaboration</h2>
-      <p id="contact-body">For partnership and wholesale inquiries, please get in touch.</p>
-      <a class="btn btn-dark" id="contact-link" href="https://dluck.ru/#kontact" target="_blank" rel="noopener">Contact</a>
-    </section>
-
-    <!-- Brand Telegram channel (not a support contact) -->
-    <section class="tg-channel" id="telegram" aria-labelledby="tg-channel-title">
-      <a class="tg-channel__card" href="https://t.me/horbiorg" target="_blank" rel="noopener" id="tg-channel-link">
-        <span class="tg-channel__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
-            <path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.282.328-.4.582-.35.254.05.42.26.37.55l-1.7 8.04c-.12.56-.45.7-.91.43l-2.52-1.86-1.22 1.17c-.13.13-.25.25-.51.25l.18-2.56 4.66-4.21c.2-.18.0-.26-.1-.08l-5.76 3.63-2.48-.78c-.54-.17-.55-.54.11-.8l9.69-3.74z"/>
-          </svg>
-        </span>
-        <span class="tg-channel__text">
-          <span class="tg-channel__kicker" id="tg-channel-kicker">Channel</span>
-          <span class="tg-channel__title" id="tg-channel-title">HÖRBI on Telegram</span>
-          <span class="tg-channel__sub" id="tg-channel-sub">News, formulas and brand updates — @horbiorg</span>
-        </span>
-        <span class="tg-channel__cta" id="tg-channel-cta" aria-hidden="true">Open →</span>
-      </a>
-    </section>
-    </div>
   </main>
 
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
@@ -571,28 +557,36 @@
   </div>
 
   <footer class="foot" role="contentinfo">
-    <div class="foot-inner">
-      <div id="footer-text">HÖRBI · horbi.org</div>
-      <div>
-        <a href="articles.html" id="footer-articles">Journal</a>
-        ·
-        <a href="privacy.html" id="footer-privacy">Privacy</a>
-        ·
-        <a href="cookies.html" id="footer-cookies">Cookies</a>
-        ·
-        <a href="https://www.wildberries.ru/brands/312311510-horbi" target="_blank" rel="noopener">Wildberries</a>
-        ·
-        <a href="https://www.ozon.ru/category/bad-dlya-korrektsii-vesa-35174/horbi-102087142/" target="_blank" rel="noopener">Ozon</a>
-        ·
-        <a class="foot-tg" href="https://t.me/horbiorg" target="_blank" rel="noopener" id="footer-telegram">
-          <svg class="foot-tg__ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.282.328-.4.582-.35.254.05.42.26.37.55l-1.7 8.04c-.12.56-.45.7-.91.43l-2.52-1.86-1.22 1.17c-.13.13-.25.25-.51.25l.18-2.56 4.66-4.21c.2-.18.0-.26-.1-.08l-5.76 3.63-2.48-.78c-.54-.17-.55-.54.11-.8l9.69-3.74z"/>
-          </svg>
-          <span id="footer-telegram-label">Telegram</span>
-        </a>
-        ·
-        <a href="sitemap.xml">Sitemap</a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="media/brand/logo-white.svg" alt="HÖRBI" width="168" height="54" />
+        <p id="footer-text">HÖRBI · horbi.org</p>
       </div>
+      <nav class="foot-col" aria-label="Site">
+        <p class="foot-label">Сайт</p>
+        <a href="#about">О нас</a>
+        <a href="#products">Продукты</a>
+        <a href="articles.html" id="footer-articles">Журнал</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <nav class="foot-col" id="press" aria-labelledby="press-title">
+        <p class="foot-label" id="press-title">О нас в интернете</p>
+        <div class="press-links" id="press-links"></div>
+        <p class="foot-muted" id="press-note">Ссылки появятся здесь.</p>
+      </nav>
+      <nav class="foot-col" aria-label="Contact">
+        <p class="foot-label">Связь</p>
+        <a href="https://dluck.ru/#kontact" target="_blank" rel="noopener">Сотрудничество</a>
+        <a href="https://t.me/horbiorg" target="_blank" rel="noopener" id="footer-telegram">Telegram</a>
+        <a href="https://www.wildberries.ru/brands/312311510-horbi" target="_blank" rel="noopener">Wildberries</a>
+        <a href="https://www.ozon.ru/category/bad-dlya-korrektsii-vesa-35174/horbi-102087142/" target="_blank" rel="noopener">Ozon</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <a href="privacy.html" id="footer-privacy">Privacy</a>
+      <a href="cookies.html" id="footer-cookies">Cookies</a>
+      <a href="sitemap.xml">Sitemap</a>
     </div>
     <p class="foot-disclaimer" id="footer-disclaimer">
       Product information on this website is for general reference only and may differ from packaging, labeling or the product as sold. Always follow the label and instructions of the product you purchase.
@@ -616,13 +610,13 @@
     </div>
   </noscript>
 
-  <script src="js/i18n.js?v=20261127journal"></script>
+  <script src="js/i18n.js?v=20261127foot"></script>
   <script src="js/about-copy.js?v=20261127hero"></script>
   <script src="js/products.js?v=20261127covers"></script>
   <script src="js/articles-data.js?v=20261127journal"></script>
   <script src="js/articles-capsules.js?v=20261127journal"></script>
   <script src="js/articles-health.js?v=20261127journal"></script>
-  <script src="js/app.js?v=20261127faq"></script>
+  <script src="js/app.js?v=20261127foot"></script>
   <script src="js/track.js?v=1" defer></script>
 </body>
 </html>
