@@ -992,6 +992,12 @@
     return bag[lang] || bag.ru || bag.en || {};
   }
 
+  function journalTopic(kicker) {
+    return String(kicker || "")
+      .replace(/^(журнал|journal)\s*[·•|-]\s*/i, "")
+      .trim();
+  }
+
   function journalCover(article) {
     return article.cover || article.images?.hero || "";
   }
@@ -1006,7 +1012,7 @@
     const kick = $("journal-slide-kicker");
     const lead = $("journal-slide-lead");
     const img = $("journal-slide-img");
-    if (kick) kick.textContent = atx.kicker || "";
+    if (kick) kick.textContent = journalTopic(atx.kicker);
     title.textContent = atx.title || article.id;
     if (lead) lead.textContent = atx.lead || "";
     if (img) {
@@ -1043,7 +1049,7 @@
       .join("");
     body.innerHTML = `
       <img class="journal-overlay-photo" src="${esc(journalCover(article))}" alt="">
-      <p class="journal-slide-kicker">${esc(atx.kicker || "")}</p>
+      <p class="journal-slide-kicker">${esc(journalTopic(atx.kicker))}</p>
       <h2 id="journal-overlay-title">${esc(atx.title || article.id)}</h2>
       <p class="journal-overlay-lead">${esc(atx.lead || "")}</p>
       <div class="journal-overlay-copy">${sections}</div>
