@@ -1,0 +1,342 @@
+/*
+ * HÖRBI — первый экран «шагами» (сделал Claude, 2026-12-02).
+ * Инструкция: 02-horbi/ГРОКУ-первый-экран-шагами.md
+ * Образец, как должно выглядеть: 02-horbi/_claude-hero-steps/demo.html
+ *
+ * Всё ниже работает только когда js/hero-steps.js повесил на .hero класс .hs
+ * и атрибут data-hs="0..3" (номер шага). Без скрипта первый экран остаётся прежним.
+ * Подключать ПОСЛЕ css/app.css.
+ */
+
+.hero.hs {
+  --hs-ease: cubic-bezier(.16, 1, .3, 1);
+  --hs-navy: #232552;
+  --hs-gold: #8d7344;
+  --hs-line: rgba(26, 28, 51, .24);
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  max-height: none;
+  padding-top: calc(var(--hs-nav, 64px) + 2vh);
+  padding-bottom: 3vh;
+  align-items: center;
+  overflow: visible;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+}
+/* фон первого экрана = фон ролика (цвет подставляет скрипт) */
+.hero.hs::before { background: var(--hs-bg, #e7e6e7); }
+
+/* ---------- ролик справа, до правого края экрана ---------- */
+.hs-vis {
+  position: absolute;
+  z-index: 0;
+  top: var(--hs-nav, 64px);
+  bottom: 0;
+  right: calc(50% - 50vw);
+  width: min(60vw, 115svh);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.hero.hs-ready .hs-vis { opacity: 1; }
+.hs-vis canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22%);
+}
+.hero.hs .hero-stage { min-height: 0; }
+
+/* ---------- левая колонка ---------- */
+.hero.hs .hero-copy {
+  position: relative;
+  z-index: 2;
+  height: auto;
+  justify-content: center;
+  gap: 0;
+}
+.hero.hs .hero-brand { margin-bottom: 22px; }
+.hero.hs .hero-logo { width: min(230px, 55vw); transition: width .9s var(--hs-ease); }
+.hero.hs:not([data-hs="0"]) .hero-logo { width: min(170px, 45vw); }
+
+.hero.hs .hero-lead {
+  max-width: 31em;
+  max-height: 30em;
+  overflow: hidden;
+  transition: max-height 1s var(--hs-ease);
+}
+.hero.hs .hero-lead p { color: #2f3040; font-size: 1rem; transition: opacity .6s, color .6s; }
+.hero.hs:not([data-hs="0"]) .hero-lead { max-height: 3.4em; }
+.hero.hs:not([data-hs="0"]) .hero-lead p:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #5e5b55;
+  font-size: .875rem;
+}
+.hero.hs:not([data-hs="0"]) .hero-lead p:not(:first-child) { opacity: 0; }
+
+/* «Читать подробнее» + «Дальше ↓» */
+.hs-morerow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 10px 0 0;
+  max-height: 140px;
+  overflow: hidden;
+  transition: max-height .9s var(--hs-ease), opacity .5s, margin .9s var(--hs-ease);
+}
+.hs-morerow .hero-more { margin: 0; }
+.hero.hs:not([data-hs="0"]) .hs-morerow { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
+.hs-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: 500 14px/1 var(--font, Inter, system-ui, sans-serif);
+  color: var(--hs-navy);
+  cursor: pointer;
+}
+.hs-arrow { display: inline-block; animation: hs-nudge 2.2s var(--hs-ease) infinite; }
+@keyframes hs-nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(5px); } }
+
+/* ---------- ряды: вкусы, капсулы, кнопки ---------- */
+.hero.hs .flavor-rail {
+  order: 4;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  max-width: none;
+  gap: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 1s var(--hs-ease), margin 1s var(--hs-ease);
+}
+.hero.hs:not([data-hs="0"]) .flavor-rail { max-height: 40em; margin-top: 22px; overflow: visible; }
+
+.hero.hs .rail-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  pointer-events: none;
+  transition: opacity .9s var(--hs-ease), transform .9s var(--hs-ease), filter .9s var(--hs-ease), max-height 1s var(--hs-ease), margin 1s var(--hs-ease);
+}
+.hero.hs .rail-row + .rail-row { margin-top: 0; }
+.hero.hs[data-hs="1"] .rail-row:nth-child(1),
+.hero.hs[data-hs="2"] .rail-row,
+.hero.hs[data-hs="3"] .rail-row {
+  max-height: 20em;
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+.hero.hs[data-hs="2"] .rail-row + .rail-row,
+.hero.hs[data-hs="3"] .rail-row + .rail-row { margin-top: 22px; }
+
+.hero.hs .rail-label {
+  flex: none;
+  padding-top: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--hs-gold);
+}
+.hero.hs .rail-links { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-start; }
+
+/* плашки товаров */
+.hero.hs .flavor-rail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--hs-line);
+  background: rgba(255, 255, 255, .72);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--hs-navy);
+  text-decoration: none;
+  box-shadow: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s var(--hs-ease), transform .6s var(--hs-ease), background .2s, border-color .2s;
+}
+.hero.hs .flavor-rail a:hover,
+.hero.hs .flavor-rail a.is-on { background: #fff; border-color: var(--hs-navy); color: var(--hs-navy); box-shadow: none; }
+.hero.hs .flavor-rail a:focus-visible,
+.hs-next:focus-visible,
+.hs-dots button:focus-visible { outline: 2px solid var(--hs-gold); outline-offset: 2px; }
+.hero.hs[data-hs="1"] .rail-row:nth-child(1) a,
+.hero.hs[data-hs="2"] .rail-row a,
+.hero.hs[data-hs="3"] .rail-row a { opacity: 1; transform: none; }
+/* плашки выплывают по очереди */
+.hero.hs .rail-links a:nth-child(1) { transition-delay: 150ms; }
+.hero.hs .rail-links a:nth-child(2) { transition-delay: 200ms; }
+.hero.hs .rail-links a:nth-child(3) { transition-delay: 250ms; }
+.hero.hs .rail-links a:nth-child(4) { transition-delay: 300ms; }
+.hero.hs .rail-links a:nth-child(5) { transition-delay: 350ms; }
+.hero.hs .rail-links a:nth-child(6) { transition-delay: 400ms; }
+.hero.hs .rail-links a:nth-child(7) { transition-delay: 450ms; }
+.hero.hs .rail-links a:nth-child(8) { transition-delay: 500ms; }
+.hero.hs .rail-links a:nth-child(9) { transition-delay: 550ms; }
+.hero.hs .rail-links a:nth-child(10) { transition-delay: 600ms; }
+.hero.hs .rail-links a:nth-child(11) { transition-delay: 650ms; }
+.hero.hs .rail-links a:nth-child(n+12) { transition-delay: 700ms; }
+
+/* цветная точка у каждого вкуса хлорофилла */
+.hero.hs .flavor-rail a[data-open="myata"]::before,
+.hero.hs .flavor-rail a[data-open="smorodina"]::before,
+.hero.hs .flavor-rail a[data-open="marakuya"]::before,
+.hero.hs .flavor-rail a[data-open="soon-lesnye-yagody"]::before,
+.hero.hs .flavor-rail a[data-open="soon-malina"]::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.hero.hs .flavor-rail a[data-open="myata"]::before { background: #4aa37a; }
+.hero.hs .flavor-rail a[data-open="smorodina"]::before { background: #5b2a55; }
+.hero.hs .flavor-rail a[data-open="marakuya"]::before { background: #e2a53a; }
+.hero.hs .flavor-rail a[data-open="soon-lesnye-yagody"]::before { background: #7c3b6e; }
+.hero.hs .flavor-rail a[data-open="soon-malina"]::before { background: #d6456b; }
+
+/* кнопки «где купить» — последний шаг */
+.hero.hs .actions {
+  order: 5;
+  margin-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  pointer-events: none;
+  gap: 8px;
+  justify-content: flex-start;
+  transition: opacity .9s var(--hs-ease) .1s, transform .9s var(--hs-ease) .1s, filter .9s var(--hs-ease) .1s, max-height 1s var(--hs-ease), margin 1s var(--hs-ease);
+}
+.hero.hs[data-hs="3"] .actions {
+  max-height: 12em;
+  margin-top: 26px;
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+
+/* ---------- точки-шаги справа ---------- */
+.hs-dots {
+  position: absolute;
+  z-index: 3;
+  right: calc(50% - 50vw + max(1.5vw, 8px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hs-dots button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hs-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(26, 28, 51, .25);
+  transition: transform .4s var(--hs-ease), background .4s;
+}
+.hs-dots button.on::before { background: var(--hs-navy); transform: scale(1.5); }
+
+/* ---------- мало места (телефон, низкий экран): только текущий ряд ---------- */
+.hero.hs.hs-compact[data-hs="2"] .rail-row:nth-child(1),
+.hero.hs.hs-compact[data-hs="3"] .rail-row {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+}
+.hero.hs.hs-compact[data-hs="2"] .rail-row + .rail-row { margin-top: 0; }
+.hero.hs.hs-compact[data-hs="3"] .flavor-rail { max-height: 0; margin-top: 0; overflow: hidden; }
+.hero.hs.hs-compact[data-hs="3"] .actions { margin-top: 14px; }
+
+/* ---------- телефон ---------- */
+@media (max-width: 800px) {
+  .hero.hs {
+    grid-template-columns: 1fr;
+    align-items: end;
+    text-align: left;
+    padding-top: 0;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  .hs-vis {
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    width: auto;
+    top: var(--hs-nav, 64px);
+    bottom: auto;
+    height: 48svh;
+  }
+  .hs-vis canvas {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  .hero.hs .hero-copy { align-items: flex-start; text-align: left; padding-bottom: 46px; }
+  .hero.hs .hero-brand { justify-content: flex-start; margin-bottom: 12px; }
+  .hero.hs .hero-logo { width: 150px; }
+  .hero.hs:not([data-hs="0"]) .hero-logo { width: 110px; }
+  .hero.hs .hero-lead p { font-size: .9rem; line-height: 1.55; }
+  .hero.hs[data-hs="0"] .hero-lead p:first-child {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .hero.hs .hero-lead p:not(:first-child) { display: none; }
+  .hero.hs:not([data-hs="0"]) .hero-lead { max-height: 0; }
+  .hero.hs .rail-row { grid-template-columns: 1fr; gap: 8px; }
+  .hero.hs .rail-label { padding-top: 0; }
+  .hero.hs .rail-row,
+  .hero.hs .rail-links,
+  .hero.hs .actions { justify-content: flex-start; }
+  .hs-dots {
+    top: auto;
+    bottom: 2px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hs *, .hs-vis { transition-duration: .01s !important; animation: none !important; }
+}
